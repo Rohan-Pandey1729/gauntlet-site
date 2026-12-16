@@ -21,14 +21,14 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
   <nav class="links" id="links" aria-label="Main">
+    <a href="playground.html">Try it</a>
     <a href="audit.html">Audit</a>
     <a href="environments.html">Evidence</a>
     <a href="publications.html">Research</a>
-    <a href="bench.html">Benchmark</a>
-    <a href="/gauntlet-site/docs/">Docs</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
   </nav>
-  <a class="btn sm" href="mailto:gauntletvectorlabs@gmail.com?subject=Audit%20scoping%20call&amp;body=Task%20format%20(Harbor%2C%20Inspect%2C%20other)%3A%0ANumber%20of%20tasks%3A%0AWhat%20worries%20you%3A%0A">Book a call</a>
+  <a class="btn sm" href="https://github.com/GauntletVectorLabs/gauntlet">Get it on GitHub</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </div></header>
 
@@ -38,9 +38,9 @@
   <div class="hero-grid">
     <div>
       <h1>Find the reward hacks<span class="soft">before your model does.</span></h1>
-      <p class="lede">A policy optimizes the grader, not the task. Gauntlet Audit reads every environment in a pack the way that policy would, then attacks its verifier inside Docker, so leaks and shortcuts surface before you spend compute training on them.</p>
+      <p class="lede">A policy optimizes the grader, not the task. Gauntlet attacks your reward function, environment, benchmark or sandbox the way that policy would, so leaks and shortcuts surface before you spend compute training on them. Open source, no API key.</p>
       <div class="next">
-        <a class="btn" href="mailto:gauntletvectorlabs@gmail.com?subject=Audit%20scoping%20call&amp;body=Task%20format%20(Harbor%2C%20Inspect%2C%20other)%3A%0ANumber%20of%20tasks%3A%0AWhat%20worries%20you%3A%0A">Book a scoping call</a>
+        <a class="btn" href="playground.html">Hack a reward function</a>
         <button class="pip" id="pip" type="button"><code>pip install gauntlet-agent</code><span id="pipnote">Copy</span></button>
       </div>
     </div>
@@ -86,7 +86,7 @@
 
 <section class="dark" id="evidence"><div class="wrap">
   <h2>Evidence.<span class="soft">Why we know where graders break.</span></h2>
-  <p class="lede">We built and probed 32 verifiable environments against GPT-6.1 Sol and Claude Opus 5.5. Fair tasks mostly saturated, and along the way we catalogued every artifact and reward hack that faked difficulty. That catalogue is the audit.</p>
+  <p class="lede">We built and probed 36 verifiable environments against GPT-6.1 Sol and Claude Opus 5.5. Fair tasks mostly saturated, and along the way we catalogued every artifact and reward hack that faked difficulty. That catalogue is the audit.</p>
   <table class="ledger">
     <thead><tr>
       <th scope="col">Environment</th>
@@ -127,7 +127,7 @@
     <div>
       <span class="when">Preprint, November 2026</span>
       <h3>Fairness Doesn&rsquo;t Hold: The Uncomfortable Math of Agentic Benchmarks</h3>
-      <p>32 environments, eleven capability axes, one clean hold. Why fair tasks saturate, and the artifacts that fake difficulty.</p>
+      <p>36 environments, twelve capability axes, one clean hold. Why fair tasks saturate, and the artifacts that fake difficulty.</p>
     </div>
     <a class="btn" href="publications.html">Read the paper</a>
   </div>
@@ -136,21 +136,21 @@
   </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-  <h2>Work with us</h2>
-  <div class="offers">
-    <div class="offer"><h3>Pilot audit</h3><p>We run every rule and probe across your task pack, walk through the findings with your team, and fix what we find on request.</p><span class="amt">Scoped on a call</span><a href="mailto:gauntletvectorlabs@gmail.com?subject=Audit%20scoping%20call&amp;body=Task%20format%20(Harbor%2C%20Inspect%2C%20other)%3A%0ANumber%20of%20tasks%3A%0AWhat%20worries%20you%3A%0A">Book a scoping call</a></div>
-    <div class="offer"><h3>Pre-flight gate</h3><p>Audit wired into your intake pipeline, so every contractor-built task is checked before a reviewer or a training run sees it.</p><span class="amt">Scoped on a call</span><a href="mailto:gauntletvectorlabs@gmail.com?subject=Audit%20scoping%20call&amp;body=Task%20format%20(Harbor%2C%20Inspect%2C%20other)%3A%0ANumber%20of%20tasks%3A%0AWhat%20worries%20you%3A%0A">Talk to us</a></div>
-    <div class="offer"><h3>Command line</h3><p>The static rules and Docker probes, open source under MIT. Harbor, SWE-bench-style and Inspect AI tasks.</p><span class="amt">Free</span><a href="https://pypi.org/project/gauntlet-agent/">Install</a></div>
+<section id="start"><div class="wrap">
+  <h2>Start with what you have.</h2>
+  <div class="offers try">
+    <div class="offer"><h3>A reward function</h3><p>Fuzz a plain Python grader with answers that should not score: echoes of the prompt, every candidate at once, format with no content. Seconds, no Docker.</p><span class="amt"><code>gauntlet grader rewards.py:fn</code></span><a href="playground.html">Try it here</a></div>
+    <div class="offer"><h3>An environment or benchmark</h3><p>Harbor, verifiers, OpenEnv, Gymnasium, Inspect AI or SWE-bench-style, from a path or a git URL. Add <code>--probe</code> on Harbor tasks to attack the verifier in Docker.</p><span class="amt"><code>gauntlet audit path/or/url</code></span><a href="audit.html">What it checks</a></div>
+    <div class="offer"><h3>A sandbox</h3><p>Find out what an agent can touch from where it sits: the grader, your secrets, cloud metadata, the internet.</p><span class="amt"><code>gauntlet sandbox</code></span><a href="https://github.com/GauntletVectorLabs/gauntlet">How to run it</a></div>
   </div>
 </div></section>
 
 <section class="last"><div class="wrap">
-  <h2>Send us a task pack.</h2>
-  <p class="lede">Tell us the format and how many tasks. We'll tell you what a policy could exploit.</p>
+  <h2>Point it at your own grader.</h2>
+  <p class="lede">If it flags something sound, or misses a hack you know about, tell us. Both end as a regression test.</p>
   <div class="next">
-    <a class="btn" href="mailto:gauntletvectorlabs@gmail.com?subject=Audit%20scoping%20call&amp;body=Task%20format%20(Harbor%2C%20Inspect%2C%20other)%3A%0ANumber%20of%20tasks%3A%0AWhat%20worries%20you%3A%0A">Book a scoping call</a>
-    <a class="btn ghost" href="audit.html">How Audit works</a>
+    <a class="btn" href="https://github.com/GauntletVectorLabs/gauntlet">Get it on GitHub</a>
+    <a class="btn ghost" href="https://github.com/GauntletVectorLabs/gauntlet/issues/new/choose">Report a miss</a>
   </div>
 </div></section>
 </main>
@@ -163,7 +163,7 @@
     <a href="environments.html">Evidence</a>
     <a href="bench.html">Benchmark</a>
     <a href="publications.html">Research</a>
-    <a href="/gauntlet-site/docs/">Docs</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
     <a href="https://pypi.org/project/gauntlet-agent/">PyPI</a>
     <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a>
