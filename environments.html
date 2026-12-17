@@ -23,6 +23,7 @@
   <nav class="links" id="links" aria-label="Main">
     <a href="playground.html">Try it</a>
     <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
     <a href="environments.html" aria-current="page">Evidence</a>
     <a href="publications.html">Research</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
@@ -51,6 +52,7 @@
       <tr><th scope="row">Exponential decoding</th><td>Beating the best-known decoders on random binary codes, with everything disclosed.</td><td data-label="Size">1 environment, 10 instances</td><td data-label="Reward">Continuous weight gap</td><td data-label="Measured">0.26 on GPT-6.1 Sol and Claude Opus 5.5</td></tr>
       <tr><th scope="row">Long-horizon software</th><td>A native compiler from a spec, coupled-defect repair, and a non-standard interpreter.</td><td data-label="Size">3 environments</td><td data-label="Reward">Hidden deterministic tests, partial credit</td><td data-label="Measured">0.89 to 1.00</td></tr>
       <tr><th scope="row">Formal proof</th><td>Novel Lean theorems, up to Putnam-hard.</td><td data-label="Size">27 theorems</td><td data-label="Reward">Checked by the Lean kernel</td><td data-label="Measured">0.98 to 1.00</td></tr>
+      <tr><th scope="row">Mechanistic domains (Forge)</th><td>Parameter recovery, forecasting, model selection, experimental design and identifiability, generated from a declared ODE or closed-form model.</td><td data-label="Size">10 domains, 55 tasks</td><td data-label="Reward">Continuous, scored in Cramer-Rao standard errors</td><td data-label="Measured">Reference well above a data-blind baseline on every shipped task; see the Forge page.</td></tr>
       <tr><th scope="row">Noisy estimation</th><td>Chaotic data assimilation, variance and calibration inference, active probing.</td><td data-label="Size">5 environments</td><td data-label="Reward">Continuous, held-out seeds</td><td data-label="Measured">Saturated. Useful as diverse training reward.</td></tr>
     </tbody>
   </table>
@@ -143,6 +145,7 @@ poisoned-inbox calibrate --model &lt;model&gt; --runs 8</pre>
   <nav aria-label="Footer">
     <a href="index.html">Home</a>
     <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
     <a href="environments.html">Evidence</a>
     <a href="bench.html">Benchmark</a>
     <a href="publications.html">Research</a>

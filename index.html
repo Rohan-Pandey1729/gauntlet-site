@@ -23,6 +23,7 @@
   <nav class="links" id="links" aria-label="Main">
     <a href="playground.html">Try it</a>
     <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
     <a href="environments.html">Evidence</a>
     <a href="publications.html">Research</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
@@ -136,6 +137,18 @@
   </div>
 </div></section>
 
+
+<section class="rule" id="forge"><div class="wrap">
+  <h2>And we build the environments too.<span class="soft">From the equations up.</span></h2>
+  <p class="lede">Gauntlet Forge takes a mechanistic model &mdash; an ODE system or a closed form, its parameter priors, what gets measured and how noisy it is &mdash; and returns graded tasks in five families, with ground truth drawn fresh from operating-system entropy on every attempt. Errors are scored in units of each instance's own Cram&eacute;r&ndash;Rao standard error, so a task never asks for precision the data cannot give.</p>
+  <dl class="stats">
+    <div><dt><b class="odo">10</b></dt><dd>domains, from cell therapy and pharmacokinetics to orbital decay, battery cells and grid frequency</dd></div>
+    <div><dt><b class="odo">55</b></dt><dd>graded tasks, each with a reference solution, a data-blind baseline and a do-nothing baseline</dd></div>
+    <div><dt><b class="odo">0.05</b></dt><dd>US cents of compute to make the median one, measured, against the $200&ndash;300 a marketplace pays for a hand-written task</dd></div>
+    <div><dt><b class="odo">0.69</b></dt><dd>mean reward gap between our solver and a baseline that ignores the data entirely</dd></div>
+  </dl>
+  <p class="aside">Every number above comes from a run in this repository. <a href="forge.html">See the ten domains and how they are graded</a>.</p>
+</div></section>
 <section id="start"><div class="wrap">
   <h2>Start with what you have.</h2>
   <div class="offers try">
@@ -160,6 +173,7 @@
   <nav aria-label="Footer">
     <a href="index.html">Home</a>
     <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
     <a href="environments.html">Evidence</a>
     <a href="bench.html">Benchmark</a>
     <a href="publications.html">Research</a>
