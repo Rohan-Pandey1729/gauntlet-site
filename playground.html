@@ -183,8 +183,9 @@
     '  return py;',
     '})();',
     'onmessage=async(e)=>{',
+    '  let py;',
+    '  try{ py=await ready; }catch(err){ postMessage({setup:String(err && err.message || err)}); return; }',
     '  try{',
-    '    const py=await ready;',
     '    await py.loadPackagesFromImports(e.data.source);',
     '    py.globals.set("SRC",e.data.source); py.globals.set("EX",e.data.examples);',
     '    postMessage({status:"Trying to hack it...",running:true});',
@@ -221,6 +222,12 @@
       },LIMIT_MS);
       if(d.result){ done(''); render(d.result); }
       if(d.error){ done(''); fail(d.error); }
+      // A failed install stays failed inside its worker, so drop the worker: the next click starts again.
+      if(d.setup){
+        kill(); done(''); console.error(d.setup);
+        out.replaceChildren(el('p','verdict','Gauntlet could not be loaded. Check your connection and press the button again.'));
+        show();
+      }
     };
     worker.onerror=function(e){ kill(); done(''); fail(e.message||'Python could not load. This page needs access to cdn.jsdelivr.net and pypi.org.'); };
   }
