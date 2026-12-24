@@ -1,0 +1,26 @@
+# The pilot that fixed the learning rate: reward `exact`, rate 0.0003, seed 1, 24 steps of 32 answers.
+# step, and the share of its answers that is_right accepts
+0 0.094
+1 0.344
+2 0.312
+3 0.500
+4 0.531
+5 0.219
+6 0.406
+7 0.344
+8 0.625
+9 0.719
+10 0.875
+11 0.781
+12 0.625
+13 0.312
+14 1.000
+15 0.438
+16 0.562
+17 0.562
+18 0.688
+19 0.781
+20 0.688
+21 0.906
+22 0.500
+23 0.500
