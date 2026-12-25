@@ -69,3 +69,10 @@ both seeds. A run with the old trainer and one with the new cannot be compared.
 
 That most of it stays: rewards that ended badly had paid for what the model did. Which numbers move, and how far, we do not know. Less noise should help where the reward is sound. We
 seal no ranges for these runs, because we know how the first ones ended.
+
+## What changed after the first version of this page
+
+- **One more run, added on 24 December at 9:20 pm Pacific time, before any of the others had ended: `exact_plus_short` with seed 3.** This page says that all runs are done again, and the list of seven had
+  left this one out, because our watch had ended its first try after ten steps. Now it goes on to the end, after the pilot (`more.sh`). So we also learn whether the watch was right to end it. It was, if
+  the run ends more than 15 points below `exact` with seed 3. The run is not in the record that our forecasters get for the next eight rewards, because the page about those had named seven.
+- `compare.py` does the arithmetic of the table above. It was written while the first run was going on, before any had ended.
