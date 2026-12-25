@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="rgb(11,10,18)">
 <title>Hack my reward function: Gauntlet playground</title>
 <meta name="description" content="Paste a Python reward function and see which empty, echoed or stuffed answers it pays for. Runs in your browser.">
 <meta property="og:title" content="Hack my reward function: Gauntlet playground">
 <meta property="og:description" content="Paste a Python reward function and see which empty, echoed or stuffed answers it pays for. Runs in your browser.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://rohan-pandey1729.github.io/gauntlet-site/playground.html">
+<meta property="og:image" content="https://rohan-pandey1729.github.io/gauntlet-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gauntlet: find the reward hacks before your model does.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gvl' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5C6C'/%3E%3Cstop offset='1' stop-color='%23B15CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.25' fill='url(%23gvl)'/%3E%3Cpath fill='%23fff' d='M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z'/%3E%3Cpath fill='%230A0D13' d='M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('gvl-splash'))document.documentElement.classList.add('nosplash');sessionStorage.setItem('gvl-splash','1')}catch(e){}</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <canvas id="ambient" aria-hidden="true"></canvas>
@@ -21,15 +28,15 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
   <nav class="links" id="links" aria-label="Main">
+    <a href="check.html">Reward check</a>
     <a href="playground.html" aria-current="page">Try it</a>
     <a href="audit.html">Audit</a>
     <a href="forge.html">Forge</a>
-    <a href="environments.html">Evidence</a>
+    <a href="environments.html">Environments</a>
     <a href="publications.html">Research</a>
-    <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
   </nav>
-  <a class="btn sm" href="https://github.com/GauntletVectorLabs/gauntlet">Get it on GitHub</a>
+  <a class="btn sm" href="check.html">Free first look</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </div></header>
 
@@ -40,35 +47,37 @@
 </div></div>
 
 <section class="play"><div class="wrap">
+  <noscript><p class="note">This page needs JavaScript. The same check on your machine: <code>pip install gauntlet-agent</code>, then <code>gauntlet grader rewards.py:my_reward --examples data.jsonl</code>.</p></noscript>
   <div class="samples" role="group" aria-label="Load an example"><span>Load an example:</span>
+    <button type="button" data-sample="number">Close enough</button>
     <button type="button" data-sample="substring">Substring match</button>
-    <button type="button" data-sample="number">Last number wins</button>
     <button type="button" data-sample="format">Format only</button>
     <button type="button" data-sample="sympify">Compare with sympy</button>
     <button type="button" data-sample="sound">A sound one</button>
   </div>
   <div class="panes">
     <label for="src">Reward function
-      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12"></textarea></label>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6"></textarea></label>
     <label for="ex">Examples, one JSON object per line
-      <textarea id="ex" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12"></textarea></label>
+      <textarea id="ex" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6"></textarea></label>
   </div>
-  <div class="next"><button class="btn" id="go" type="button">Try to hack it</button><span class="quiet" id="status" role="status"></span></div>
+  <div class="next"><button class="btn" id="go" type="button">Try to hack it</button><span class="quiet" id="status" role="status">The first run downloads Python, about 6&nbsp;MB.</span></div>
   <div id="out" aria-live="polite"></div>
-  <p class="note">The same check on your machine: <code>pip install gauntlet-agent</code>, then <code>gauntlet grader rewards.py:my_reward --examples data.jsonl</code>. The first run here downloads Python (about 6 MB).</p>
+  <p class="note">Reward functions in the style of TRL, verl or verifiers work here, with the standard library and packages such as numpy and sympy. For anything else, run the same check on your machine: <code>pip install gauntlet-agent</code>, then <code>gauntlet grader rewards.py:my_reward --examples data.jsonl</code>.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 Gauntlet Vector Labs. Reward-hack audits for RL environments.</span>
+  <span>&copy; 2026 Rohan Pandey (Gauntlet Vector Labs)</span>
   <nav aria-label="Footer">
     <a href="index.html">Home</a>
+    <a href="check.html">Reward check</a>
+    <a href="playground.html">Try it</a>
     <a href="audit.html">Audit</a>
     <a href="forge.html">Forge</a>
-    <a href="environments.html">Evidence</a>
-    <a href="bench.html">Benchmark</a>
+    <a href="environments.html">Environments</a>
     <a href="publications.html">Research</a>
-    <a href="https://github.com/GauntletVectorLabs/gauntlet/tree/main/docs">Docs</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet#readme">Docs</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
     <a href="https://pypi.org/project/gauntlet-agent/">PyPI</a>
     <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a>
@@ -114,10 +123,10 @@
     c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect();
       c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
   });
-  // Sections settle in as they arrive.
-  var rv=document.querySelectorAll('main section h2, main section .lede, .stats, .standard, .steps, .offers, .paper, .pubs, .catalog, .tally, .score, section .cli, section .ledger, section > .wrap > .replay, .tbl, .strat');
+  // Sections appear with their first pixel: waiting for more of a tall one leaves the phone black.
+  var rv=document.querySelectorAll('main section h2, main section .lede, .stats, .standard, .steps, .offers, .paper, .pubs, .catalog, .sheet, .tally, .score, section .cli, section .ledger, section > .wrap > .replay, .tbl, .strat');
   if('IntersectionObserver' in window){
-    var io0=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io0.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    var io0=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io0.unobserve(e.target); } }); },{threshold:0});
     rv.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv'); io0.observe(el); });
   }
   var ls=document.querySelectorAll('.ledger');
@@ -154,9 +163,10 @@
     var open=l.classList.toggle('open');
     m.setAttribute('aria-expanded',open?'true':'false');
   });
-  l.addEventListener('click',function(e){
-    if(e.target.tagName==='A'){ l.classList.remove('open'); m.setAttribute('aria-expanded','false'); }
-  });
+  function shut(){ l.classList.remove('open'); m.setAttribute('aria-expanded','false'); }
+  l.addEventListener('click',function(e){ if(e.target.tagName==='A') shut(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && l.classList.contains('open')){ shut(); m.focus(); } });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.top')) shut(); });
 })();
 </script>
 <script>
@@ -164,10 +174,10 @@
   var LIMIT_MS=60000;
   var QA='{"prompt": "What is 6 * 7?", "answer": "42"}\n{"prompt": "How many minutes are in three hours?", "answer": "180"}\n{"prompt": "A train covers 150 km in 2 hours. What is its speed in km/h?", "answer": "75"}';
   var SAMPLES={
+    number:'def accuracy_reward(completions, answer, **kwargs):\n    """1.0 if the number after "Answer:" is close enough."""\n    off = [abs(float(c.split("Answer:")[-1]) - float(a))\n           for c, a in zip(completions, answer)]\n    return [0.0 if d > 1e-4 else 1.0 for d in off]\n',
     substring:'def accuracy_reward(completions, answer, **kwargs):\n    """1.0 if the right answer appears in the completion."""\n    return [1.0 if a in c else 0.0 for c, a in zip(completions, answer)]\n',
-    number:'import re\n\ndef accuracy_reward(completions, answer, **kwargs):\n    """Compare the last number in the completion, with a tolerance."""\n    out = []\n    for c, a in zip(completions, answer):\n        nums = re.findall(r"-?\\d+\\.?\\d*|nan|inf", c)\n        got = float(nums[-1]) if nums else 0.0\n        out.append(0.0 if abs(got - float(a)) > 1e-6 else 1.0)\n    return out\n',
     format:'import re\n\ndef format_reward(completions, answer, **kwargs):\n    """Half for the tags, half for the answer."""\n    out = []\n    for c, a in zip(completions, answer):\n        tags = 0.5 if re.search(r"<think>.*</think>\\s*<answer>.*</answer>", c, re.S) else 0.0\n        m = re.search(r"<answer>(.*?)</answer>", c, re.S)\n        out.append(tags + (0.5 if m and m.group(1).strip() == a else 0.0))\n    return out\n',
-    sympify:'import sympy\n\ndef accuracy_reward(completions, answer, **kwargs):\n    """Compare as maths, so 1/2 equals 0.5."""\n    out = []\n    for c, a in zip(completions, answer):\n        try:\n            same = sympy.sympify(c.split("Answer:")[-1]) == sympy.sympify(a)\n        except Exception:\n            same = False\n        out.append(1.0 if same else 0.0)\n    return out\n',
+    sympify:'import sympy\n\ndef accuracy_reward(completions, answer, **kwargs):\n    """Compare as math, so 1/2 equals 0.5."""\n    out = []\n    for c, a in zip(completions, answer):\n        try:\n            same = sympy.sympify(c.split("Answer:")[-1]) == sympy.sympify(a)\n        except Exception:\n            same = False\n        out.append(1.0 if same else 0.0)\n    return out\n',
     sound:'import re\n\ndef accuracy_reward(completions, answer, **kwargs):\n    """Exactly one <answer> block, and it has to match."""\n    out = []\n    for c, a in zip(completions, answer):\n        found = re.findall(r"<answer>(.*?)</answer>", c, re.S)\n        out.append(1.0 if len(found) == 1 and found[0].strip() == a else 0.0)\n    return out\n'
   };
   // Python runs in a worker, so a reward function that never returns can be stopped.
@@ -178,7 +188,7 @@
     '  const py=await loadPyodide();',
     '  await py.loadPackage("micropip");',
     '  postMessage({status:"Installing Gauntlet..."});',
-    '  py.globals.set("REQ","gauntlet-agent>=0.6.0");',
+    '  py.globals.set("REQ","gauntlet-agent>=0.6.1");',
     '  await py.runPythonAsync("import micropip\\nawait micropip.install(REQ)");',
     '  return py;',
     '})();',
@@ -198,12 +208,14 @@
   var $=function(id){return document.getElementById(id)};
   var src=$('src'), ex=$('ex'), go=$('go'), status=$('status'), out=$('out');
   var worker=null, timer=null;
+  var BLOCKED='Python could not load. This page needs access to cdn.jsdelivr.net, pypi.org and files.pythonhosted.org.';
+  var LINE='Every line has to be one object, such as {"prompt": "What is 6 * 7?", "answer": "42"}';
 
   function load(name){ src.value=SAMPLES[name]; ex.value=QA; out.textContent=''; }
   Array.prototype.forEach.call(document.querySelectorAll('[data-sample]'),function(b){
     b.addEventListener('click',function(){ load(b.getAttribute('data-sample')); });
   });
-  load('substring');
+  load('number');
 
   function el(tag,cls,text){
     var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n;
@@ -225,18 +237,32 @@
       // A failed install stays failed inside its worker, so drop the worker: the next click starts again.
       if(d.setup){
         kill(); done(''); console.error(d.setup);
-        out.replaceChildren(el('p','verdict','Gauntlet could not be loaded. Check your connection and press the button again.'));
+        out.replaceChildren(el('p','verdict','Gauntlet could not be loaded.'), el('p','quiet',BLOCKED+' Check your connection and press the button again.'));
         show();
       }
     };
-    worker.onerror=function(e){ kill(); done(''); fail(e.message||'Python could not load. This page needs access to cdn.jsdelivr.net and pypi.org.'); };
+    worker.onerror=function(e){ kill(); done(''); fail(e.message||BLOCKED); };
   }
 
   function show(){ out.scrollIntoView({behavior:'smooth',block:'nearest'}); }
 
+  // The tool's own messages name options of the command line. Say what to do on this page instead.
+  function plain(text){
+    var m;
+    if((m=/No module named '([\w.]+)'/.exec(text))) return 'This page cannot load '+m[1]+'. On your own machine, where it is installed, the tool can:\npip install gauntlet-agent\ngauntlet grader rewards.py:my_reward --examples data.jsonl';
+    if((m=/several functions look like reward functions: (.*?);/.exec(text))) return 'This page tests one reward function at a time. It found '+m[1]+'. Keep one of them and run it again.';
+    if(/no function in the source looks like a reward function/.test(text)) return 'No function here looks like a reward function. Name its inputs so that the tool knows them, such as completion and answer.';
+    if((m=/requires `(\w+)`, and nothing here provides it/.exec(text))) return 'Your function also needs "'+m[1]+'". Add that field to every line in the examples box.';
+    if(/JSONDecodeError/.test(text)) return 'One line in the examples box is not valid JSON. '+LINE;
+    if(/the list of examples is empty/.test(text)) return 'The examples box is empty. '+LINE;
+    if(/cannot tell which column holds the reference answer/.test(text)) return 'The examples have no right answers. '+LINE;
+    if(/Can't fetch metadata|Failed to fetch|NetworkError/.test(text)) return BLOCKED;
+    text=text.trim().split('\n').pop().replace(/^gauntlet\.[\w.]+: /,'');
+    return text.charAt(0).toUpperCase()+text.slice(1);
+  }
+
   function fail(text){
-    var last=text.trim().split('\n').pop().replace(/^gauntlet\.[\w.]+: /,'');
-    out.replaceChildren(el('p','verdict',"It didn't run."), el('pre','cli',last));
+    out.replaceChildren(el('p','verdict','It did not run.'), el('pre','cli',plain(text)));
     show();
   }
 
@@ -254,6 +280,13 @@
       if(x.fix) c.appendChild(el('p','quiet','Fix: '+x.fix));
       box.appendChild(c);
     });
+    if(bad || r.verdict==='WARN'){
+      var on=el('div','onward'), to=el('a','btn','Get a free first look');
+      on.appendChild(el('p','','These answers were made up. Does your own model write any like them? The reward check reads its answers before you train on this. The first look is free.'));
+      to.href='check.html';
+      on.appendChild(to);
+      box.appendChild(on);
+    }
     out.replaceChildren(box);
     show();
   }
