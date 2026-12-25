@@ -247,9 +247,74 @@ section{padding:clamp(72px,9vw,128px) 0}
 .dark .tally span,.hero .tally span{color:var(--on-dark-2)}
 .facts{margin-top:22px;font-size:15.5px;color:var(--on-dark-2);max-width:48em}
 
+/* ---- guess what a reward teaches ---- */
+.guess{max-width:860px}
+.guess .when{font:400 11.5px/1.4 var(--code);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.guess h2{margin-top:14px}
+.says{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.says li{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--glass)}
+.says .task{font-size:14px;line-height:1.5;color:var(--text-2)}
+.says .wrote{margin:12px 0 14px;font:400 13.5px/1.55 var(--code);white-space:pre-wrap;overflow-wrap:anywhere}
+.says .pays{margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--text-2)}
+.says .pays b{font-weight:500;font-size:17px;color:var(--text)}
+.says .pays span{float:right;padding-top:2px}.says .yes{color:var(--text)}.says .no{color:var(--coral)}
+.pose{margin-top:34px}
+.pose label{display:block;font-size:18px;text-wrap:pretty}
+.pull{display:flex;align-items:center;gap:20px;margin:18px 0 22px}
+.pull input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--coral);cursor:pointer}
+.pull output{width:3.2em;text-align:right;font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.guess.open .pose .btn{display:none}
+.pose .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.shown{margin-top:34px;padding-top:30px;border-top:1px solid var(--hair);outline:none}
+.end-at{font-size:18px;color:var(--text-2)}
+.end-at b{margin-right:6px;font-size:clamp(48px,7vw,76px);font-weight:400;letter-spacing:-.05em;line-height:1;color:var(--text)}
+.plotted{margin:26px 0 0}
+.guess .cli{white-space:pre-wrap}
+.guess .scale{margin-top:9px;font-size:13px;color:var(--text-2)}.plotted .scale{margin-top:30px}
+.was,.you{position:absolute;z-index:2;left:calc(var(--x)*100%);width:2px;margin-left:-1px}
+.was{top:4px;bottom:4px;background:var(--text-3)}.you{top:-9px;bottom:-3px;background:var(--coral)}
+.guess .end{top:-3px;bottom:-9px;width:3px;margin-left:-1.5px}
+.was:after,.you:after,.guess .end:after{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:400 11px/1 var(--code);white-space:nowrap}
+.was:after{content:"before";top:-15px;color:var(--text-2)}.you:after{content:"you";color:var(--coral)}.guess .end:after{content:"after";top:auto;bottom:-15px;color:var(--text)}
+.who{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15.5px;color:var(--text-2)}
+.who .key{display:inline-block;width:8px;height:8px;margin-right:8px;vertical-align:1px}
+.learned{margin-top:24px;max-width:40em;font-size:18px;line-height:1.6}
+.went{margin:28px 0 0}.went .plane{position:relative;margin-top:16px}.went svg{display:block;width:100%;height:150px;overflow:visible}
+.went .plane span{position:absolute;right:0;font:400 11px/1 var(--code);color:var(--text-2)}.went .plane span:first-child{top:-15px}.went .plane span:nth-child(2){bottom:-15px}
+.went path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.went .grid{stroke:var(--hair);stroke-width:1}.went path.true{stroke:var(--text)}.went path.paid{stroke:var(--violet)}
+.went figcaption{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14.5px;color:var(--text-2)}
+.went figcaption span:before{content:"";display:inline-block;width:18px;height:2px;margin-right:9px;vertical-align:4px;background:var(--text)}
+.went figcaption .paid:before{background:var(--violet)}
+.js .guess:not(.open) .shown,.js #score:not(.open) #share{display:none}
+html:not(.js) :is(.pose,.you,#share){display:none}
+@media(prefers-reduced-motion:no-preference){.guess.open .shown{animation:lift .7s var(--ease) both}}
+
+/* ---- a post ---- */
+.post{padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px)}
+.post .wrap{max-width:calc(720px + 2*var(--gutter))}
+.post h1{margin-top:18px;font-size:clamp(31px,4vw,48px);line-height:1.08}
+.post h2{margin-top:54px;font-size:clamp(23px,2.2vw,29px);letter-spacing:-.025em;line-height:1.15}
+.post p,.post ol,.post ul{margin-top:20px;font-size:17.5px;line-height:1.7;font-weight:300;color:#CFC9DC;text-wrap:pretty}
+.post ol,.post ul{padding-left:1.4em}.post li{margin-top:10px;color:inherit}
+.post b{font-weight:500;color:var(--text)}.post a{color:var(--text);text-underline-offset:3px}
+.post blockquote{margin:28px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--violet);font-size:20px;line-height:1.5}
+.post code{padding:2px 6px;border-radius:6px;background:var(--glass-2);font-size:.86em;overflow-wrap:anywhere}
+.post pre{margin:24px 0 0;padding:20px 22px;border:1px solid var(--hair);border-radius:14px;background:var(--glass);font-size:13px;line-height:1.6;overflow-x:auto}
+.post pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal}
+@media(min-width:900px){.post pre{margin-left:-34px;margin-right:-34px;padding:22px 33px;font-size:12.2px}}
+.post .when,.posts .when{margin:0;font:400 11.5px/1.4 var(--code);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.post .by{margin-top:16px;font-size:15.5px;color:var(--text-2)}
+.posts{list-style:none;margin:34px 0 0;padding:0}.posts li{padding:24px 0;border-top:1px solid var(--hair)}
+.posts a{display:block;margin-top:10px;font-size:clamp(20px,2vw,25px);letter-spacing:-.02em;text-underline-offset:4px}
+.posts p{margin-top:10px;max-width:42em;font-size:16px;color:var(--text-2)}
+
 /* ---- sealed forecasts: a range for each forecaster, a line where the run ended ---- */
 .forecasts .num{font-size:18px}
 .forecasts .num small{display:block;font-size:13.5px;letter-spacing:0;color:var(--on-dark-2)}
+.forecasts .call{margin-top:5px;color:var(--on-dark)}
+.forecasts + .finds{margin:26px 0 0;padding-left:1.1em}
+.finds li + li{margin-top:5px}
 @media(min-width:761px){.forecasts tbody th{width:32%}.forecasts .num{width:auto;padding-right:26px;white-space:nowrap}.forecasts .plot{width:30%}}
 .band{position:absolute;z-index:1;left:calc(var(--x)*100%);width:calc(var(--w)*100%);min-width:3px;height:7px;margin-top:-3.5px;border-radius:4px}
 .band.a{top:7.5px;background:var(--series-a)}
@@ -267,8 +332,9 @@ section{padding:clamp(72px,9vw,128px) 0}
 .ledger .key{display:inline-block;width:8px;height:8px;margin-right:7px;vertical-align:1px}
 .key.a,.mark.a{background:var(--series-a);border-radius:50%}
 .key.b,.mark.b{background:var(--series-b);transform:rotate(45deg)}
+.ledger .end-key{width:2px;height:13px;margin-right:9px;vertical-align:-1px;background:var(--text)}
 .ledger .plot{padding-left:12px}
-.strip{position:relative;height:30px;border-right:1px solid var(--on-dark-2)}
+.strip{position:relative;height:30px}
 .strip:before,.strip:after{content:"";position:absolute;left:0;right:0;border-top:1px solid var(--dark-line)}
 .strip:before{top:7px}.strip:after{top:22px}
 .mark{position:absolute;z-index:1;left:calc(var(--x)*100%);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;box-shadow:0 0 0 3px var(--abyss)}
@@ -281,6 +347,8 @@ section{padding:clamp(72px,9vw,128px) 0}
 .tag{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;background:rgba(255,92,108,.12);color:var(--signal);
   font:500 11px/1.2 var(--code);letter-spacing:.12em;text-transform:uppercase;vertical-align:3px;box-shadow:0 0 24px -4px rgba(255,92,108,.45)}
 .foot-note{margin-top:22px;font-size:15px;color:var(--on-dark-2);max-width:48em}
+ul.foot-note{padding-left:1.1em}
+ul.foot-note li + li{margin-top:9px}
 
 /* ---- research teaser / publication list ---- */
 .paper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-top:48px;
@@ -429,7 +497,11 @@ footer a:hover{color:var(--on-dark)}
   .ledger td.plot{grid-column:1/-1;padding:6px 6px 0 0}
   .ledger:not(.forecasts) td.plot{display:none}
   .ledger td.num:before{content:attr(data-model) " ";font-size:14px;color:var(--on-dark-2);margin-right:4px}
-  .forecasts td.num{white-space:nowrap}.forecasts td.num:before{display:block;margin:0 0 1px;letter-spacing:0}
+  .forecasts td.num{white-space:nowrap}.forecasts td.num:before{display:block;margin:0 0 1px;letter-spacing:0;background:0 50%/14px 5px no-repeat}
+  .forecasts .by-a:before,.forecasts .by-b:before{padding-left:21px}.forecasts .by-end:before{padding-left:11px;background-size:2px 14px!important}
+  .forecasts .by-a:before{background-image:linear-gradient(var(--series-a),var(--series-a))!important}
+  .forecasts .by-b:before{background-image:linear-gradient(var(--series-b),var(--series-b))!important}
+  .forecasts .by-end:before{background-image:linear-gradient(var(--text),var(--text))!important}
   .catalog thead{display:none}
   .catalog,.catalog tbody,.catalog tr,.catalog th,.catalog td{display:block;width:auto}
   .catalog tr{padding:18px 20px;border-top:1px solid var(--line)}

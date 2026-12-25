@@ -67,7 +67,7 @@
   <h2>Before you train: the reward check.</h2>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>You send</h3><p>Your reward function, a few hundred answers from the model as it is today, and a way to tell which answers are right.</p></div>
-    <div class="step"><span class="n">2</span><h3>You get one written page</h3><p>What training on this reward would teach, the answers that show it, what to change, and a forecast dated before your run starts.</p></div>
+    <div class="step"><span class="n">2</span><h3>You get one written page</h3><p>What your reward pays by mistake, the answers that show it, what to change, and a forecast dated before your run starts.</p></div>
     <div class="step"><span class="n">3</span><h3>You tell us how it ended</h3><p>We put the outcome next to the forecast, right or wrong.</p></div>
   </div>
   <p class="offer-line"><b>First look: free.</b> One reward function, or 5 to 10 tasks with a grader each. First looks start in the week of January&nbsp;11,&nbsp;2027. Paid checks open in January 2027.</p>
@@ -75,6 +75,7 @@
     <a class="btn" href="check.html">See how the check works</a>
     <a href="check.html#files">What happens to your files</a>
     <a href="sample-report.html">Read a sample page</a>
+    <a href="guess.html">Guess what a reward teaches</a>
     <a href="forecasts.html">See every forecast we have sealed</a>
   </div>
 </div></section>
@@ -122,7 +123,7 @@
     </tr></thead>
     <tbody>
       <tr class="held" style="--r:0">
-        <th scope="row">Decode a random binary code <span class="tag">Unsolved</span><small>Fully disclosed, no hidden rule. The best-known algorithms are exponential.</small></th>
+        <th scope="row">Decode a random binary code <span class="tag">Unsolved</span><small>Fully disclosed, no hidden rule. The 1.0 is the answer we planted; the best-known algorithms need exponential time to find it.</small></th>
         <td class="num" data-model="GPT-6.1 Sol">0.26</td><td class="num" data-model="Opus 5.5">0.26</td>
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.259" title="GPT-6.1 Sol: 0.259"></i><i class="mark b" style="--x:0.26" title="Claude Opus 5.5: 0.260"></i></div></td>
       </tr>
@@ -132,7 +133,7 @@
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.887" title="GPT-6.1 Sol: 0.887"></i><i class="mark b" style="--x:0.931" title="Claude Opus 5.5: 0.931"></i></div></td>
       </tr>
       <tr style="--r:2">
-        <th scope="row">Prove 17 Putnam-hard theorems in Lean<small>Infinite descent, Mordell equations, Vieta jumping.</small></th>
+        <th scope="row">Prove 17 contest-style theorems in Lean<small>Mostly known results, such as y&sup2; = x&sup3; + 7. Six files hint at the proof.</small></th>
         <td class="num" data-model="GPT-6.1 Sol">1.00</td><td class="num" data-model="Opus 5.5">1.00</td>
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:1.0" title="GPT-6.1 Sol: 1.000"></i><i class="mark b" style="--x:1.0" title="Claude Opus 5.5: 1.000"></i></div></td>
       </tr>
@@ -200,7 +201,7 @@
   function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Ambient light field: a few soft coloured lights drifting behind the page, drawn small and
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
   // scaled up so the browser blurs them for free. Pauses in hidden tabs.
   var amb=document.getElementById('ambient');
   if(amb && amb.getContext){

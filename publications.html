@@ -52,7 +52,7 @@
       <span class="when">Preprint, November 2026</span>
       <h3>Fairness Doesn&rsquo;t Hold: The Uncomfortable Math of Agentic Benchmarks</h3>
       <div class="by">Rohan Pandey, Gauntlet Vector Labs</div>
-      <p>We built and probed 36 agent environments with automatic, deterministic graders across twelve capability areas, from estimation and reverse engineering to long-horizon repair and novel Lean theorem proving. On the fair ones that need no heavy computing, at least one frontier model reached 0.9 of the reference solution, with one exception at 0.79. Three tasks that are hard to compute stayed unsolved. The paper looks at one of them, decoding a random binary code, in detail.</p>
+      <p>We built and probed 36 agent environments with automatic, deterministic graders across twelve capability areas, from estimation and reverse engineering to long-horizon repair and Lean theorem proving. On the fair ones that need no heavy computing, at least one frontier model reached 0.9 of the reference solution, with one exception at 0.79. Three tasks that are hard to compute stayed unsolved. The paper looks at one of them, decoding a random binary code, in detail.</p>
       <ul class="finds">
         <li>A conjecture that can be tested: a fair task that needs little computing can be written as code, so an agent with tools solves it.</li>
         <li>Decoding a random binary code (syndrome decoding) held <span class="nb">GPT-6.1 Sol</span> and <span class="nb">Claude Opus 5.5</span> at about 0.26 of the reference, with nothing hidden.</li>
@@ -95,7 +95,7 @@
   function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Ambient light field: a few soft coloured lights drifting behind the page, drawn small and
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
   // scaled up so the browser blurs them for free. Pauses in hidden tabs.
   var amb=document.getElementById('ambient');
   if(amb && amb.getContext){

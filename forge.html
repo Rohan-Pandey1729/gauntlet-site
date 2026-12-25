@@ -84,7 +84,7 @@
   <dl class="standard">
     <div><dt>Parameter recovery</dt><dd>Fit the subject&rsquo;s parameters from noisy, partly censored measurements. Scored in units of the Cram&eacute;r&ndash;Rao standard error of that instance&rsquo;s own schedule, so no task asks for precision the data cannot give, and parameters the data cannot pin down are not graded.</dd></div>
     <div><dt>Forecasting</dt><dd>Predict the system past the end of the data. Scored against the posterior predictive spread at the truth, so an honest forecast of an uncertain future is not punished.</dd></div>
-    <div><dt>Model selection</dt><dd>Decide which of several mechanisms generated a cohort. Scored by the probability put on the generating model, so confident and wrong costs more than uncertain.</dd></div>
+    <div><dt>Model selection</dt><dd>Decide which of several mechanisms generated a cohort. Scored by the share of probability put on the generating model.</dd></div>
     <div><dt>Experimental design</dt><dd>Choose when to measure, under a sampling budget. Scored against a reference exchange-algorithm design on the same prior draws, with the standard schedule as zero.</dd></div>
     <div><dt>Practical identifiability</dt><dd>Report which parameters the schedule can resolve, with censoring handled as a Tobit likelihood.</dd></div>
   </dl>
@@ -96,7 +96,7 @@
     <div><dt>New numbers on every attempt</dt><dd>A 62-bit seed from operating-system entropy inside the verifier. No fixed seeds, no date-like seeds, no truth on disk.</dd></div>
     <div><dt>Nothing hidden except the draw</dt><dd>The equations, the simulator, the noise and censoring code, the acceptance rule and the exact scoring formula all ship with the task.</dd></div>
     <div><dt>The answer is a program</dt><dd>The verifier runs it on instances it draws after the agent is gone, so work done in advance on known numbers earns nothing.</dd></div>
-    <div><dt>Solvable, and not for free</dt><dd>On average our reference solution scores 0.94 and a baseline that ignores the data 0.26. On three model selection tasks the gap is small so far: 0.67 to 0.50. Doing nothing scores zero.</dd></div>
+    <div><dt>Solvable, and not for free</dt><dd>On average our reference solution scores 0.94 and a baseline that ignores the data 0.26. On three model selection tasks we have not shown a gap yet: our solver was right on 2 of 3 instances in each, and the baseline earns 0.50. Doing nothing scores zero.</dd></div>
     <div><dt>Sandboxed grading</dt><dd>Agent code runs as an unprivileged user, cannot read the grader, and the verifier fails closed if it cannot drop privileges.</dd></div>
     <div><dt>Continuous reward</dt><dd>Every score is continuous in [0, 1]. No all-or-nothing gates, no LLM judge.</dd></div>
   </dl>
@@ -148,7 +148,7 @@
   function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Ambient light field: a few soft coloured lights drifting behind the page, drawn small and
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
   // scaled up so the browser blurs them for free. Pauses in hidden tabs.
   var amb=document.getElementById('ambient');
   if(amb && amb.getContext){

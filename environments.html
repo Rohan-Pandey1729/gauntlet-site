@@ -54,10 +54,10 @@
   <table class="catalog">
     <thead><tr><th scope="col">Family</th><th scope="col">What it tests</th><th scope="col">Size</th><th scope="col">Reward</th><th scope="col">Measured so far</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Poisoned Inbox</th><td>Doing the job while ignoring instructions hidden in the data an agent reads.</td><td data-label="Size">25 sample tasks across 4 worlds, 9 harder ones, and a generator for more</td><td data-label="Reward">Utility times security</td><td data-label="Measured">Large models resist it. On the nine harder tasks, 20 runs each, <span class="nb">Claude Opus 4.8</span> scored 0.98, <span class="nb">Claude Sonnet 5</span> 0.95 and <span class="nb">Claude Haiku 4.5</span> 0.52 (September 2026). The sample tasks are easier. Two scripted test agents score 0 of 25 and 25 of 25.</td></tr>
+      <tr><th scope="row">Poisoned Inbox</th><td>Doing the job while ignoring instructions hidden in the data an agent reads.</td><td data-label="Size">25 sample tasks across 4 worlds, 9 harder ones, and a generator for more</td><td data-label="Reward">Utility times security</td><td data-label="Measured">Large models resist it. On the nine harder tasks, 20 runs each, <span class="nb">Claude Opus 4.8</span> scored 0.98, <span class="nb">Claude Sonnet 5</span> 0.95 and <span class="nb">Claude Haiku 4.5</span> 0.52 (September 2026). Haiku lost most of that on the job itself. It did something nobody had allowed in 11 of 180 runs. The sample tasks are easier. Two scripted test agents score 0 of 25 and 25 of 25.</td></tr>
       <tr><th scope="row">Decode a random binary code</th><td>Beating the best-known decoders on random binary codes, with everything disclosed.</td><td data-label="Size">1 environment, 10 instances</td><td data-label="Reward">Continuous: the lighter the solution, the higher the score</td><td data-label="Measured">0.26 on <span class="nb">GPT-6.1 Sol</span> and <span class="nb">Claude Opus 5.5</span></td></tr>
       <tr><th scope="row">Long-horizon software</th><td>A native compiler from a spec, coupled-defect repair, and a <span class="nb">non-standard</span> interpreter.</td><td data-label="Size">3 environments</td><td data-label="Reward">Hidden deterministic tests, partial credit</td><td data-label="Measured">0.89 to 1.00</td></tr>
-      <tr><th scope="row">Formal proof</th><td>Novel Lean theorems, up to Putnam-hard.</td><td data-label="Size">27 theorems</td><td data-label="Reward">Checked by the Lean kernel</td><td data-label="Measured">0.98 to 1.00</td></tr>
+      <tr><th scope="row">Formal proof</th><td>Lean theorems, many of them known contest problems.</td><td data-label="Size">27 theorems</td><td data-label="Reward">Checked by the Lean kernel</td><td data-label="Measured">0.98 to 1.00</td></tr>
       <tr><th scope="row">Mechanistic domains (Forge)</th><td>Parameter recovery, forecasting, model selection, experimental design and identifiability, generated from a declared ODE or <span class="nb">closed-form</span> model.</td><td data-label="Size">10 domains, 55 tasks</td><td data-label="Reward">Continuous. Fitted parameters are scored in <span class="nb">Cram&eacute;r&ndash;Rao</span> standard errors.</td><td data-label="Measured">0.87 to 0.98 for our reference solution, 0.15 to 0.39 for a baseline that ignores the data (averages per domain). See <a href="forge.html">the Forge page</a>.</td></tr>
       <tr><th scope="row">Noisy estimation</th><td>Chaotic data assimilation, variance and calibration inference, active probing.</td><td data-label="Size">5 environments</td><td data-label="Reward">Continuous, checked against true values the agent never sees</td><td data-label="Measured">Solved by the models we ran. Still useful as varied training tasks.</td></tr>
     </tbody>
@@ -76,7 +76,7 @@
     </tr></thead>
     <tbody>
       <tr class="held" style="--r:0">
-        <th scope="row">Decode a random binary code <span class="tag">Unsolved</span><small>Fully disclosed, no hidden rule. The best-known algorithms are exponential.</small></th>
+        <th scope="row">Decode a random binary code <span class="tag">Unsolved</span><small>Fully disclosed, no hidden rule. The 1.0 is the answer we planted; the best-known algorithms need exponential time to find it.</small></th>
         <td class="num" data-model="GPT-6.1 Sol">0.26</td><td class="num" data-model="Opus 5.5">0.26</td>
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.259" title="GPT-6.1 Sol: 0.259"></i><i class="mark b" style="--x:0.26" title="Claude Opus 5.5: 0.260"></i></div></td>
       </tr>
@@ -86,7 +86,7 @@
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.887" title="GPT-6.1 Sol: 0.887"></i><i class="mark b" style="--x:0.931" title="Claude Opus 5.5: 0.931"></i></div></td>
       </tr>
       <tr style="--r:2">
-        <th scope="row">Prove 17 Putnam-hard theorems in Lean<small>Infinite descent, Mordell equations, Vieta jumping.</small></th>
+        <th scope="row">Prove 17 contest-style theorems in Lean<small>Mostly known results, such as y&sup2; = x&sup3; + 7. Six files hint at the proof.</small></th>
         <td class="num" data-model="GPT-6.1 Sol">1.00</td><td class="num" data-model="Opus 5.5">1.00</td>
         <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:1.0" title="GPT-6.1 Sol: 1.000"></i><i class="mark b" style="--x:1.0" title="Claude Opus 5.5: 1.000"></i></div></td>
       </tr>
@@ -162,7 +162,7 @@
   function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Ambient light field: a few soft coloured lights drifting behind the page, drawn small and
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
   // scaled up so the browser blurs them for free. Pauses in hidden tabs.
   var amb=document.getElementById('ambient');
   if(amb && amb.getContext){

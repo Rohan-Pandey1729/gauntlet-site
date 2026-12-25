@@ -76,7 +76,7 @@
   function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Ambient light field: a few soft coloured lights drifting behind the page, drawn small and
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
   // scaled up so the browser blurs them for free. Pauses in hidden tabs.
   var amb=document.getElementById('ambient');
   if(amb && amb.getContext){
