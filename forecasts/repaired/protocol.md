@@ -69,3 +69,19 @@ both seeds. A run with the old trainer and one with the new cannot be compared.
 
 That most of it stays: rewards that ended badly had paid for what the model did. Which numbers move, and how far, we do not know. Less noise should help where the reward is sound. We
 seal no ranges for these runs, because we know how the first ones ended.
+
+## What changed after the first version of this page
+
+- **One more run, added on 24 December at 9:20 pm Pacific time, before any of the others had ended: `exact_plus_short` with seed 3.** This page says that all runs are done again, and the list of seven had
+  left this one out, because our watch had ended its first try after ten steps. Now it goes on to the end, after the pilot (`more.sh`). So we also learn whether the watch was right to end it. It was, if
+  the run ends more than 15 points below `exact` with seed 3. The run is not in the record that our forecasters get for the next eight rewards, because the page about those had named seven.
+- `compare.py` does the arithmetic of the table above. It was written while the first run was going on, before any had ended.
+- **The fault is known.** The makers of PyTorch have had a report on it since 11 March 2026 ([issue 177116](https://github.com/pytorch/pytorch/issues/177116)) and repaired it for the chips M1 and M2 in
+  version 2.14.0 of 2 September 2026 ([pull request 183535](https://github.com/pytorch/pytorch/pull/183535)). When a matrix product has more than 32,768 numbers in its inner dimension, these
+  chips can read past the end of the matrix and add whatever lies there. Our last layer has 248,320, and we run version 2.7.0. We found the report after we had written the page above.
+- **So we held the queue for twenty minutes and tested the repair once more**, from 9:46 to 10:06 pm. The first run was going on then and was not touched. The other seven began after the test.
+  - We put numbers as large as 10^30 into the memory behind both matrices and multiplied. (`past-the-end.py`) Products with 10 to 72 rows had read them. Products with 96 rows and more had not, nor had one with 8. Our
+    trainer always fills up to 128.
+  - We computed one whole training step on the graphics processor and on the ordinary processor. In full precision the two gradients differ by less than 0.01% of their length. In half precision,
+    as in the runs, the graphics processor differs from that by 4% in one half of the step and by 12% in the other. That is rounding.
+  - Nothing was changed in the trainer or on this page because of it.
