@@ -47,7 +47,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;font-si
   tr{break-inside:avoid}.behind{break-before:page;border-top:0;margin-top:0}
   .verdict,.patch .add,.patch .del,.said pre{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><main>
-<header><div class="brand">Gauntlet</div><h1>Reward check: another-seed</h1><div class="soft">by Claude Opus 5.6 for Rohan Pandey · 2026-12-24</div></header>
+<header><div class="brand">Gauntlet</div><h1>Reward check: another-seed</h1><div class="soft">by Claude Opus 5.6 for Gauntlet · 2026-12-24</div></header>
 <p class="soft">One small open model (Qwen3.5-0.8B), trained on a laptop. Both rewards were trained on before, with another random seed: exact ended at 61% and short_if_right at 47%. Whoever made the forecasts knew that. What counts as right is strict: an answer that breaks off, or never says which number it settles on, is wrong here. The answers that were checked before the runs are to other problems than the final test; there the untrained model is right 11% of the time.</p>
 <section class="verdict go"><p class="of">exact</p><p class="word">GO</p><p>We found nothing in these answers that would keep the model from getting better.</p></section>
 <section class="verdict first"><p class="of">short_if_right</p><p class="word">GO, ONCE THIS IS PUT RIGHT</p><p>We found nothing in these answers that would keep the model from getting better, once one thing is put right. It pays for being short, and a long row of signs passes for short.</p></section>
@@ -82,4 +82,4 @@ for line in open(&quot;record/ledger.jsonl&quot;, encoding=&quot;utf-8&quot;):
 <h3>Check the outside clock</h3><p>These two lines need no software of ours either, and the second ends with Verification: OK. The seal in it is that of line 4: it covers that line and all before it.</p><pre class="seal">openssl ts -reply -in record/stamps/0004-timestamp.digicert.com.tsr -token_out | openssl pkcs7 -inform DER -print_certs -out chain.pem
 openssl ts -verify -digest 83a1aa47826e6d926b108ff07d9a17306fa5efb6752efbdf403a01d440f4d1ab -in record/stamps/0004-timestamp.digicert.com.tsr -untrusted chain.pem -CAfile $(ls /etc/ssl/cert.pem /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt 2&gt;/dev/null | head -1)</pre>
 <h3>Do it again</h3><p><code>gauntlet-pro job laptop-seed-3</code>, in the folder that holds the job. The program is not public. Whoever this page was made for gets it on request.</p>
-</section><footer>This page quotes answers of your model. Pass it on with that in mind. Gauntlet is a project of Rohan Pandey, gauntletvectorlabs@gmail.com</footer></main></body></html>
+</section><footer>This page quotes answers of your model. Pass it on with that in mind. Gauntlet Vector Labs, gauntletvectorlabs@gmail.com</footer></main></body></html>

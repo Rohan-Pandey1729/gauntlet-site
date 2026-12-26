@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="rgb(11,10,18)">
+<title>Fairness doesn’t hold | Gauntlet research</title>
+<meta name="description" content="If a task is fair and needs little computing, a frontier agent almost always solves it.">
+<meta property="og:title" content="Fairness doesn’t hold | Gauntlet research">
+<meta property="og:description" content="If a task is fair and needs little computing, a frontier agent almost always solves it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohan-pandey1729.github.io/gauntlet-site/paper-fairness.html">
+<meta property="og:image" content="https://rohan-pandey1729.github.io/gauntlet-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gauntlet: find the reward hacks before your model does.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gvl' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5C6C'/%3E%3Cstop offset='1' stop-color='%23B15CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.25' fill='url(%23gvl)'/%3E%3Cpath fill='%23fff' d='M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z'/%3E%3Cpath fill='%230A0D13' d='M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="check.html">Reward check</a>
+    <a href="playground.html">Try it</a>
+    <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
+    <a href="environments.html">Environments</a>
+    <a href="publications.html" aria-current="page">Research</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
+  </nav>
+  <a class="btn sm" href="check.html">Free first look</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</div></header>
+
+<main>
+<article class="post study-page"><div class="wrap">
+  <p class="when"><a href="publications.html">Research</a> &middot; Version 2, December 2026 &middot; 2 min read</p>
+  <h1>Fairness doesn&rsquo;t hold</h1>
+  <p class="big">If a task is fair and needs little computing, a frontier agent almost always solves it.</p>
+  <div class="acts"><a class="btn" href="papers/fair-envs-saturate.pdf">Full paper, PDF</a><a class="btn ghost" href="https://github.com/GauntletVectorLabs/sample-environments">Three sample environments</a></div>
+
+  <h2>The question</h2>
+  <p>People who build tasks for frontier agents want two things at once. The task should be fair: everything is stated, a reference solution exists, and code does the grading. And it should be hard for the best models. We spent two months trying to get both.</p>
+  <figure class="wide"><svg class="fig" viewBox="0 0 640 330" role="img" aria-label="Best frontier score as a share of the reference. 24 fair tasks that need little computing: 0.79 to 1. Three fair tasks that are hard to compute: 0.47, 0.27 and 0.">
+      <path class="g" d="M40,268.0H634"/><text class="t" x="32" y="272.0" text-anchor="end">0</text><path class="g" d="M40,154.0H634"/><text class="t" x="32" y="158.0" text-anchor="end">0.5</text><path class="g" d="M40,40.0H634"/><text class="t" x="32" y="44.0" text-anchor="end">1</text><path class="light" d="M46,268v-219.4q0,-4.0 4,-4.0h5q4,0 4,4.0v219.4z"/><rect class="hit" x="43" y="40" width="20" height="228" data-tip="Robust mixture regression|0.98 of the reference"/><path class="light" d="M66,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="63" y="40" width="20" height="228" data-tip="H&eacute;non system identification|1.00 of the reference"/><path class="light" d="M86,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="83" y="40" width="20" height="228" data-tip="Spectral super-resolution|1.00 of the reference"/><path class="light" d="M106,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="103" y="40" width="20" height="228" data-tip="Random walk with noise|1.00 of the reference"/><path class="light" d="M126,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="123" y="40" width="20" height="228" data-tip="Lorenz-63 assimilation|1.00 of the reference"/><path class="light" d="M146,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="143" y="40" width="20" height="228" data-tip="Coverage-biased estimation|1.00 of the reference"/><path class="light" d="M166,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="163" y="40" width="20" height="228" data-tip="Gyro calibration|1.00 of the reference"/><path class="light" d="M186,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="183" y="40" width="20" height="228" data-tip="Sparse recovery|1.00 of the reference"/><path class="light" d="M206,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="203" y="40" width="20" height="228" data-tip="Phase retrieval|1.00 of the reference"/><path class="light" d="M226,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="223" y="40" width="20" height="228" data-tip="Billing reconciliation|1.00 of the reference"/><path class="light" d="M246,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="243" y="40" width="20" height="228" data-tip="Interpreter from a spec|1.00 of the reference"/><path class="light" d="M266,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="263" y="40" width="20" height="228" data-tip="Indirect prompt injection|1.00 of the reference"/><path class="light" d="M286,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="283" y="40" width="20" height="228" data-tip="Stripped virtual machine|1.00 of the reference"/><path class="light" d="M306,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="303" y="40" width="20" height="228" data-tip="Noisy comparison queries|1.00 of the reference"/><path class="light" d="M326,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="323" y="40" width="20" height="228" data-tip="Hidden list rules|1.00 of the reference"/><path class="light" d="M346,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="343" y="40" width="20" height="228" data-tip="Repair of a 2,546-line system|1.00 of the reference"/><path class="light" d="M366,268v-205.8q0,-4.0 4,-4.0h5q4,0 4,4.0v205.8z"/><rect class="hit" x="363" y="40" width="20" height="228" data-tip="Compiler forensics|0.92 of the reference"/><path class="light" d="M386,268v-176.1q0,-4.0 4,-4.0h5q4,0 4,4.0v176.1z"/><rect class="hit" x="383" y="40" width="20" height="228" data-tip="Compiler back-end recovery|0.79 of the reference"/><path class="light" d="M406,268v-208.0q0,-4.0 4,-4.0h5q4,0 4,4.0v208.0z"/><rect class="hit" x="403" y="40" width="20" height="228" data-tip="Compiler from a spec|0.93 of the reference"/><path class="light" d="M426,268v-208.0q0,-4.0 4,-4.0h5q4,0 4,4.0v208.0z"/><rect class="hit" x="423" y="40" width="20" height="228" data-tip="Compiler with effects, 4 hours|0.93 of the reference"/><path class="light" d="M446,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="443" y="40" width="20" height="228" data-tip="Adapter training for recall|1.00 of the reference"/><path class="light" d="M466,268v-221.7q0,-4.0 4,-4.0h5q4,0 4,4.0v221.7z"/><rect class="hit" x="463" y="40" width="20" height="228" data-tip="RLHF from reviewer logs|0.99 of the reference"/><path class="light" d="M486,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="483" y="40" width="20" height="228" data-tip="10 Lean theorems|1.00 of the reference"/><path class="light" d="M506,268v-224.0q0,-4.0 4,-4.0h5q4,0 4,4.0v224.0z"/><rect class="hit" x="503" y="40" width="20" height="228" data-tip="17 harder Lean theorems|1.00 of the reference"/><path class="hard" d="M552,268v-103.2q0,-4.0 4,-4.0h5q4,0 4,4.0v103.2z"/><rect class="hit" x="549" y="40" width="20" height="228" data-tip="Noisy parity equations|0.47 of the reference"/><path class="hard" d="M572,268v-57.6q0,-4.0 4,-4.0h5q4,0 4,4.0v57.6z"/><rect class="hit" x="569" y="40" width="20" height="228" data-tip="Random code decoding|0.27 of the reference"/><path class="hard" d="M592,268v-0.0q0,-2.0 4,-2.0h5q4,0 4,2.0v0.0z"/><rect class="hit" x="589" y="40" width="20" height="228" data-tip="Cipher key recovery|0.00 of the reference"/>
+      <text class="l" x="46" y="294">24 fair tasks, little computing</text>
+      <text class="l" x="634" y="294" text-anchor="end">3 hard to compute</text>
+      <text class="t" x="46" y="316">Best score of any frontier model, as a share of the reference solution</text></svg><figcaption>Our fair environments, run on frontier models. Only the three that are hard to compute stayed far below the reference.</figcaption><details class="data"><summary>The numbers as a table</summary><table class="score"><thead><tr><th>Environment</th><th>Best score / reference</th></tr></thead><tbody><tr><td>Robust mixture regression</td><td>0.98</td></tr><tr><td>H&eacute;non system identification</td><td>1.00</td></tr><tr><td>Spectral super-resolution</td><td>1.00</td></tr><tr><td>Random walk with noise</td><td>1.00</td></tr><tr><td>Lorenz-63 assimilation</td><td>1.00</td></tr><tr><td>Coverage-biased estimation</td><td>1.00</td></tr><tr><td>Gyro calibration</td><td>1.00</td></tr><tr><td>Sparse recovery</td><td>1.00</td></tr><tr><td>Phase retrieval</td><td>1.00</td></tr><tr><td>Billing reconciliation</td><td>1.00</td></tr><tr><td>Interpreter from a spec</td><td>1.00</td></tr><tr><td>Indirect prompt injection</td><td>1.00</td></tr><tr><td>Stripped virtual machine</td><td>1.00</td></tr><tr><td>Noisy comparison queries</td><td>1.00</td></tr><tr><td>Hidden list rules</td><td>1.00</td></tr><tr><td>Repair of a 2,546-line system</td><td>1.00</td></tr><tr><td>Compiler forensics</td><td>0.92</td></tr><tr><td>Compiler back-end recovery</td><td>0.79</td></tr><tr><td>Compiler from a spec</td><td>0.93</td></tr><tr><td>Compiler with effects, 4 hours</td><td>0.93</td></tr><tr><td>Adapter training for recall</td><td>1.00</td></tr><tr><td>RLHF from reviewer logs</td><td>0.99</td></tr><tr><td>10 Lean theorems</td><td>1.00</td></tr><tr><td>17 harder Lean theorems</td><td>1.00</td></tr><tr><td>Noisy parity equations</td><td>0.47</td></tr><tr><td>Random code decoding</td><td>0.27</td></tr><tr><td>Cipher key recovery</td><td>0.00</td></tr></tbody></table></details></figure>
+  <h2>What we found</h2>
+  <ul>
+    <li><b>Fair and light means solved.</b> On all 24 fair tasks that need little computing, the best model came close to the reference or matched it. The lowest of them is 0.79.</li>
+    <li><b>Most &ldquo;hard&rdquo; tasks were flawed.</b> A turn limit, a rule nobody had stated, a clock that ran out. Where we repaired the flaw and ran the task again, the difficulty was gone.</li>
+    <li><b>Hard computing holds.</b> Decoding a random binary code kept GPT-6.1 Sol and Claude Opus 5.5 at about 0.26, with nothing hidden. The best known method takes exponential time.</li>
+  </ul>
+  <h2>Why it might be so</h2>
+  <p>If a task is fully stated and a program can grade it, then the task can usually be written as a program too. An agent with a shell writes that program. We put this as a conjecture, so that one counterexample is enough to sink it.</p>
+  <h2>Our own graders were hacked too</h2>
+  <p>The paper lists the reward hacks we found in our environments and how we closed them. The last one was open when we ran the study: the grader shared a container with the agent. The three environments we have published grade in a container of their own.</p>
+  <h2>What to keep in mind</h2>
+  <p>These are our own tasks, a few runs each, on models from 2026. A counterexample would be welcome: <a href="mailto:gauntletvectorlabs@gmail.com?subject=Counterexample">send it to us</a>.</p>
+  <h2>Cite it</h2>
+  <pre><code>@misc{gauntlet2026fairness,
+  author = {{Gauntlet Vector Labs}},
+  title  = {Fairness Doesn't Hold: The Uncomfortable Math of Agentic Benchmarks},
+  year   = {2026}
+}</code></pre>
+  <p class="onto">Next: <a href="paper-information-rewards.html">How much could the data tell you?</a></p>
+</div></article>
+</main>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Gauntlet Vector Labs</span>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="check.html">Reward check</a>
+    <a href="playground.html">Try it</a>
+    <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
+    <a href="environments.html">Environments</a>
+    <a href="publications.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet#readme">Docs</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
+    <a href="https://pypi.org/project/gauntlet-agent/">PyPI</a>
+    <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a>
+  </nav>
+</div></footer>
+<script>
+(function(){
+  var top=document.querySelector('.top');
+  function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
+  // scaled up so the browser blurs them for free. Pauses in hidden tabs.
+  var amb=document.getElementById('ambient');
+  if(amb && amb.getContext){
+    var ax=amb.getContext('2d'), aw=0, ah=0, at=Math.random()*100, araf=0, alast=0;
+    var lights=[[255,92,108,.55,.30,.30,.11,.07],[177,92,255,.62,.70,.40,.08,.10],[70,90,255,.45,.20,.80,.06,.05],
+                [222,70,170,.40,.85,.85,.09,.06],[255,150,90,.22,.50,.10,.05,.09]];
+    function asize(){ aw=Math.max(80,Math.round(innerWidth/6)); ah=Math.max(60,Math.round(innerHeight/6)); amb.width=aw; amb.height=ah; }
+    function adraw(now){
+      araf=0; var dt=alast?Math.min(now-alast,60):16; alast=now; if(!still) at+=dt*.00006;
+      var sy=(window.scrollY||0)/Math.max(1,document.body.scrollHeight-innerHeight);
+      ax.globalCompositeOperation='source-over'; ax.fillStyle='#0B0A12'; ax.fillRect(0,0,aw,ah);
+      ax.globalCompositeOperation='lighter';
+      for(var i=0;i<lights.length;i++){
+        var L=lights[i], x=(L[4]+.22*Math.sin(at*(1+i*.37)*6.3+i*1.7))*aw,
+            y=(L[5]+.2*Math.cos(at*(1+i*.29)*5.1+i)+(sy-.5)*.5*(i%2?1:-1))*ah,
+            r=Math.max(aw,ah)*(.38+.08*Math.sin(at*9+i));
+        var g=ax.createRadialGradient(x,y,0,x,y,r);
+        g.addColorStop(0,'rgba('+L[0]+','+L[1]+','+L[2]+','+(L[3]*.42)+')'); g.addColorStop(1,'rgba(0,0,0,0)');
+        ax.fillStyle=g; ax.fillRect(0,0,aw,ah);
+      }
+      if(!still && !document.hidden) araf=requestAnimationFrame(adraw);
+    }
+    asize(); araf=requestAnimationFrame(adraw);
+    addEventListener('resize',function(){ asize(); if(!araf) araf=requestAnimationFrame(adraw); });
+    addEventListener('scroll',function(){ if(still && !araf) araf=requestAnimationFrame(adraw); },{passive:true});
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden && !araf){ alast=0; araf=requestAnimationFrame(adraw); } });
+  }
+  // Card light that follows the pointer.
+  document.querySelectorAll('.step,.tally > div,.paper,.pub,.standard div,.offer,.replay').forEach(function(c){
+    c.classList.add('spot');
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+  // Sections appear with their first pixel: waiting for more of a tall one leaves the phone black.
+  var rv=document.querySelectorAll('main section h2, main section .lede, .stats, .standard, .steps, .offers, .paper, .pubs, .catalog, .sheet, .tally, .score, section .cli, section .ledger, section > .wrap > .replay, .tbl, .strat');
+  if('IntersectionObserver' in window){
+    var io0=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io0.unobserve(e.target); } }); },{threshold:0});
+    rv.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv'); io0.observe(el); });
+  }
+  var ls=document.querySelectorAll('.ledger');
+  if(!('IntersectionObserver' in window)){ ls.forEach(function(l){ l.classList.add('seen'); }); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
+  },{threshold:.25});
+  ls.forEach(function(l){ io.observe(l); });
+  // Odometer: each digit becomes a 0-9 column that rolls to its value once visible.
+  var odos=document.querySelectorAll('.odo');
+  odos.forEach(function(o){
+    var txt=o.textContent; o.setAttribute('aria-label',txt); o.textContent='';
+    txt.split('').forEach(function(ch,k){
+      var cell=document.createElement('span');
+      if(/[0-9]/.test(ch)){
+        cell.className='dg'; cell.setAttribute('aria-hidden','true');
+        var w=document.createElement('span'); w.className='w'; w.textContent=ch; cell.appendChild(w);
+        var col=document.createElement('span'); col.className='col'; col.style.setProperty('--d',ch); col.style.setProperty('--k',k);
+        col.textContent='0123456789'.split('').join('\n'); cell.appendChild(col);
+      } else { cell.textContent=ch; cell.setAttribute('aria-hidden','true'); }
+      o.appendChild(cell);
+    });
+  });
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io2.unobserve(e.target); } });
+  },{threshold:.4});
+  odos.forEach(function(o){ io2.observe(o); });
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('menu'), l=document.getElementById('links');
+  m.addEventListener('click',function(){
+    var open=l.classList.toggle('open');
+    m.setAttribute('aria-expanded',open?'true':'false');
+  });
+  function shut(){ l.classList.remove('open'); m.setAttribute('aria-expanded','false'); }
+  l.addEventListener('click',function(e){ if(e.target.tagName==='A') shut(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && l.classList.contains('open')){ shut(); m.focus(); } });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.top')) shut(); });
+})();
+</script>
+<script>
+(function(){
+  var tip=document.createElement('div'); tip.className='tip'; tip.setAttribute('aria-hidden','true'); document.body.appendChild(tip);
+  document.querySelectorAll('.fig .hit').forEach(function(r){
+    r.addEventListener('pointermove',function(e){
+      tip.textContent=''; r.dataset.tip.split('|').forEach(function(t,i){ var d=document.createElement(i?'span':'b'); d.textContent=t; tip.appendChild(d); });
+      tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+'px'; tip.style.top=(e.clientY-tip.offsetHeight-12)+'px'; tip.classList.add('on');
+    });
+    r.addEventListener('pointerleave',function(){ tip.classList.remove('on'); });
+  });
+})();
+</script>
+</body>
+</html>

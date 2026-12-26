@@ -368,6 +368,41 @@ ul.foot-note li + li{margin-top:9px}
 .pub .finds li{margin-top:8px}
 .pub .acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 
+/* ---- research: a study beside its figure, and a study's own page ---- */
+.studies-at{padding-top:0}
+.studies{list-style:none;margin:0;padding:0}
+.study{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(36px,5vw,80px);align-items:center;padding:clamp(52px,7vw,104px) 0;border-top:1px solid var(--hair)}
+.study.flip .say{order:2}
+.study .when{font:400 11.5px/1.4 var(--code);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.study h2{margin-top:16px;font-size:clamp(32px,3.9vw,54px)}
+.study h2 a{text-decoration:none;background:linear-gradient(90deg,var(--coral),var(--violet)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
+.study h2 a:hover{background-size:100% 2px}
+.study .say > p{margin-top:20px;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--text-2);font-weight:300;text-wrap:pretty}
+.study dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 0}
+.study dt{font-size:clamp(21px,2vw,28px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.study dd{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--text-2)}
+.acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.study figure,.study-page figure{margin:0}
+.study figcaption,.study-page figcaption{margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--text-2);text-wrap:pretty}
+.fig{display:block;width:100%;height:auto;overflow:visible}
+.fig .g{fill:none;stroke:var(--hair-2);stroke-width:1}
+.fig .t{font:400 13.5px var(--sans);fill:var(--text-2)}.fig .l{font:500 15px var(--sans);fill:var(--text)}
+.fig path.ours,.fig path.fixed{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fig path.ours{stroke:#5B8DEF}.fig path.fixed{stroke:#D08A2E;stroke-dasharray:7 6}
+.fig circle{stroke:var(--bg);stroke-width:2}.fig circle.ours{fill:#5B8DEF}.fig circle.fixed{fill:#D08A2E}
+.fig .light{fill:#5B8DEF}.fig .hard{fill:#F04F62}
+.fig .hit{fill:transparent}.fig .hit:hover{fill:rgba(255,255,255,.05)}
+.tip{position:fixed;z-index:50;left:0;top:0;display:grid;gap:2px;padding:10px 13px;border:1px solid var(--hair-2);border-radius:10px;background:#1A1726;font-size:13.5px;line-height:1.4;color:var(--text-2);pointer-events:none;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}.tip b{font-weight:500;color:var(--text)}
+.post .big{margin-top:22px;font-size:clamp(20px,2vw,25px);line-height:1.45;color:var(--text)}
+.post .when a{color:inherit}.post .btn:not(.ghost){color:var(--bg)}
+.study-page figure.wide{margin:48px 0 0;padding:clamp(18px,3vw,34px);border:1px solid var(--hair);border-radius:var(--radius);background:var(--glass)}
+.data{margin-top:18px;font-size:14.5px;color:var(--text-2)}.data summary{cursor:pointer}.data .score{margin-top:14px}.data .score th,.data .score td{padding:7px 14px 7px 0;font-size:14px;color:var(--text-2)}
+.post .onto{margin-top:54px;padding-top:26px;border-top:1px solid var(--hair);font-size:20px}
+@media(min-width:1000px){.study-page figure.wide{margin-left:-70px;margin-right:-70px}}
+@media(max-width:900px){.study{grid-template-columns:1fr}.study.flip .say{order:0}}
+@media(max-width:560px){.study dl{gap:12px}.fig .t{font-size:17px}.fig .l{font-size:19px}}
+
 /* ---- pricing ---- */
 .offers{margin-top:52px;overflow:hidden}
 .offer{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,2fr) auto;gap:10px 28px;align-items:center;

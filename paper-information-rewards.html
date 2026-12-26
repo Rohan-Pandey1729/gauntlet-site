@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="rgb(11,10,18)">
+<title>How much could the data tell you? | Gauntlet research</title>
+<meta name="description" content="Grade an agent against the best answer its data allow, not against a fixed tolerance.">
+<meta property="og:title" content="How much could the data tell you? | Gauntlet research">
+<meta property="og:description" content="Grade an agent against the best answer its data allow, not against a fixed tolerance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohan-pandey1729.github.io/gauntlet-site/paper-information-rewards.html">
+<meta property="og:image" content="https://rohan-pandey1729.github.io/gauntlet-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gauntlet: find the reward hacks before your model does.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gvl' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5C6C'/%3E%3Cstop offset='1' stop-color='%23B15CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.25' fill='url(%23gvl)'/%3E%3Cpath fill='%23fff' d='M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z'/%3E%3Cpath fill='%230A0D13' d='M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="check.html">Reward check</a>
+    <a href="playground.html">Try it</a>
+    <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
+    <a href="environments.html">Environments</a>
+    <a href="publications.html" aria-current="page">Research</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
+  </nav>
+  <a class="btn sm" href="check.html">Free first look</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</div></header>
+
+<main>
+<article class="post study-page"><div class="wrap">
+  <p class="when"><a href="publications.html">Research</a> &middot; December 2026 &middot; 2 min read</p>
+  <h1>How much could the data tell you?</h1>
+  <p class="big">Grade an agent against the best answer its data allow, not against a fixed tolerance.</p>
+  <div class="acts"><a class="btn" href="papers/forge-rewards.pdf">Full paper, PDF</a><a class="btn ghost" href="forge.html">About the Forge</a></div>
+
+  <h2>The problem</h2>
+  <p>Ask an agent for a patient&rsquo;s drug clearance from a handful of blood samples. The right answer is a number with an uncertainty, and the uncertainty depends on how often the patient was sampled and how noisy the lab was.</p>
+  <p>The usual grader gives full marks within, say, 10%. On good data a sloppy method passes. On poor data the best possible method fails. An agent trained on that reward is punished for noise it could not have removed.</p>
+  <h2>The idea</h2>
+  <p>An environment that simulates its own data knows how much those data reveal. Statistics has a name for the limit: the Cram&eacute;r&ndash;Rao bound, the smallest error an unbiased method can expect. We measure each error in units of that bound. What the data cannot determine is not graded.</p>
+  <p>Scores then have a meaning you can work out in advance. A solver that uses the data as well as possible expects 0.89, whether the data are rich or poor. One that ignores the data expects at most 0.71.</p>
+  <figure class="wide"><svg class="fig" viewBox="0 0 640 330" role="img" aria-label="Mean reward of the same answers. Fixed 10% tolerance: 0.98 on the most informative data, 0.63 on the least. Our reward: between 0.88 and 0.97 throughout.">
+      <path class="g" d="M46,268.0H620"/><text class="t" x="36" y="272.0" text-anchor="end">0</text><path class="g" d="M46,145.0H620"/><text class="t" x="36" y="149.0" text-anchor="end">0.5</text><path class="g" d="M46,22.0H620"/><text class="t" x="36" y="26.0" text-anchor="end">1</text><path class="fixed" d="M70,27.2 L202,28.6 L333,42.2 L464,62.6 L596,113.0"/><path class="ours" d="M70,28.9 L202,34.3 L333,50.5 L464,44.6 L596,40.0"/><circle class="fixed" cx="70" cy="27.2" r="5"/><circle class="fixed" cx="202" cy="28.6" r="5"/><circle class="fixed" cx="333" cy="42.2" r="5"/><circle class="fixed" cx="464" cy="62.6" r="5"/><circle class="fixed" cx="596" cy="113.0" r="5"/><circle class="ours" cx="70" cy="28.9" r="5"/><circle class="ours" cx="202" cy="34.3" r="5"/><circle class="ours" cx="333" cy="50.5" r="5"/><circle class="ours" cx="464" cy="44.6" r="5"/><circle class="ours" cx="596" cy="40.0" r="5"/>
+      <text class="l" x="604" y="14" text-anchor="end">Our reward 0.93</text>
+      <text class="l" x="604" y="139" text-anchor="end">Fixed 10% tolerance 0.63</text>
+      <text class="t" x="70" y="290" text-anchor="middle">0.1%</text><text class="t" x="202" y="290" text-anchor="middle">1.1%</text><text class="t" x="333" y="290" text-anchor="middle">4.1%</text><text class="t" x="464" y="290" text-anchor="middle">7.8%</text><text class="t" x="596" y="290" text-anchor="middle">16%</text><text class="t" x="333" y="316" text-anchor="middle">Best precision the data allow (standard error): good data left, poor data right</text><rect class="hit" x="4" y="22" width="132" height="246" data-tip="Data allow &plusmn;0.1%|Our reward: 0.97|Fixed 10%: 0.98"/><rect class="hit" x="136" y="22" width="132" height="246" data-tip="Data allow &plusmn;1.1%|Our reward: 0.95|Fixed 10%: 0.97"/><rect class="hit" x="267" y="22" width="132" height="246" data-tip="Data allow &plusmn;4.1%|Our reward: 0.88|Fixed 10%: 0.92"/><rect class="hit" x="398" y="22" width="132" height="246" data-tip="Data allow &plusmn;7.8%|Our reward: 0.91|Fixed 10%: 0.83"/><rect class="hit" x="530" y="22" width="132" height="246" data-tip="Data allow &plusmn;16%|Our reward: 0.93|Fixed 10%: 0.63"/></svg><figcaption>One solver, the same answers, two rewards. A fixed tolerance marks it down when the data are poor. Ours barely moves.</figcaption><details class="data"><summary>The numbers as a table</summary><table class="score"><thead><tr><th>Data allow</th><th>Our reward</th><th>Fixed 10%</th></tr></thead><tbody><tr><td>&plusmn;0.1%</td><td>0.97</td><td>0.98</td></tr><tr><td>&plusmn;1.1%</td><td>0.95</td><td>0.97</td></tr><tr><td>&plusmn;4.1%</td><td>0.88</td><td>0.92</td></tr><tr><td>&plusmn;7.8%</td><td>0.91</td><td>0.83</td></tr><tr><td>&plusmn;16%</td><td>0.93</td><td>0.63</td></tr></tbody></table></details></figure>
+  <h2>What we found</h2>
+  <ul>
+    <li><b>It separates skill from luck.</b> From the best to the poorest data, a 10% tolerance takes the same solver from 0.98 to 0.63. Our reward keeps it between 0.88 and 0.97.</li>
+    <li><b>Using the data pays.</b> Our solver scored 0.94 on average, an answer that ignores the data 0.26.</li>
+    <li><b>Our own solver was broken.</b> On one task it did no better than guessing. The data were fine: its optimiser got stuck. A low score can mean a bad task or a bad reference, and the score alone does not say which.</li>
+    <li><b>An agent found a way to profit.</b> It worked out which of its answers would be graded and shaded them. Any grader that uses hidden truth to decide what counts has this weakness.</li>
+  </ul>
+  <h2>What we don&rsquo;t know</h2>
+  <p>We trained no model on this reward, so we can&rsquo;t say that it trains better agents. All data are simulated, and nobody outside the project has reviewed the scientific models.</p>
+  <h2>Cite it</h2>
+  <pre><code>@misc{gauntlet2026information,
+  author = {{Gauntlet Vector Labs}},
+  title  = {How Much Could the Data Tell You? Information-Normalised Rewards for Environments Generated from Mechanistic Models},
+  year   = {2026}
+}</code></pre>
+  <p class="onto">Next: <a href="paper-fairness.html">Fairness doesn&rsquo;t hold</a></p>
+</div></article>
+</main>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Gauntlet Vector Labs</span>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="check.html">Reward check</a>
+    <a href="playground.html">Try it</a>
+    <a href="audit.html">Audit</a>
+    <a href="forge.html">Forge</a>
+    <a href="environments.html">Environments</a>
+    <a href="publications.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet#readme">Docs</a>
+    <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
+    <a href="https://pypi.org/project/gauntlet-agent/">PyPI</a>
+    <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a>
+  </nav>
+</div></footer>
+<script>
+(function(){
+  var top=document.querySelector('.top');
+  function onScroll(){ top.classList.toggle('scrolled', window.scrollY>24); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Ambient light field: a few soft colored lights drifting behind the page, drawn small and
+  // scaled up so the browser blurs them for free. Pauses in hidden tabs.
+  var amb=document.getElementById('ambient');
+  if(amb && amb.getContext){
+    var ax=amb.getContext('2d'), aw=0, ah=0, at=Math.random()*100, araf=0, alast=0;
+    var lights=[[255,92,108,.55,.30,.30,.11,.07],[177,92,255,.62,.70,.40,.08,.10],[70,90,255,.45,.20,.80,.06,.05],
+                [222,70,170,.40,.85,.85,.09,.06],[255,150,90,.22,.50,.10,.05,.09]];
+    function asize(){ aw=Math.max(80,Math.round(innerWidth/6)); ah=Math.max(60,Math.round(innerHeight/6)); amb.width=aw; amb.height=ah; }
+    function adraw(now){
+      araf=0; var dt=alast?Math.min(now-alast,60):16; alast=now; if(!still) at+=dt*.00006;
+      var sy=(window.scrollY||0)/Math.max(1,document.body.scrollHeight-innerHeight);
+      ax.globalCompositeOperation='source-over'; ax.fillStyle='#0B0A12'; ax.fillRect(0,0,aw,ah);
+      ax.globalCompositeOperation='lighter';
+      for(var i=0;i<lights.length;i++){
+        var L=lights[i], x=(L[4]+.22*Math.sin(at*(1+i*.37)*6.3+i*1.7))*aw,
+            y=(L[5]+.2*Math.cos(at*(1+i*.29)*5.1+i)+(sy-.5)*.5*(i%2?1:-1))*ah,
+            r=Math.max(aw,ah)*(.38+.08*Math.sin(at*9+i));
+        var g=ax.createRadialGradient(x,y,0,x,y,r);
+        g.addColorStop(0,'rgba('+L[0]+','+L[1]+','+L[2]+','+(L[3]*.42)+')'); g.addColorStop(1,'rgba(0,0,0,0)');
+        ax.fillStyle=g; ax.fillRect(0,0,aw,ah);
+      }
+      if(!still && !document.hidden) araf=requestAnimationFrame(adraw);
+    }
+    asize(); araf=requestAnimationFrame(adraw);
+    addEventListener('resize',function(){ asize(); if(!araf) araf=requestAnimationFrame(adraw); });
+    addEventListener('scroll',function(){ if(still && !araf) araf=requestAnimationFrame(adraw); },{passive:true});
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden && !araf){ alast=0; araf=requestAnimationFrame(adraw); } });
+  }
+  // Card light that follows the pointer.
+  document.querySelectorAll('.step,.tally > div,.paper,.pub,.standard div,.offer,.replay').forEach(function(c){
+    c.classList.add('spot');
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+  // Sections appear with their first pixel: waiting for more of a tall one leaves the phone black.
+  var rv=document.querySelectorAll('main section h2, main section .lede, .stats, .standard, .steps, .offers, .paper, .pubs, .catalog, .sheet, .tally, .score, section .cli, section .ledger, section > .wrap > .replay, .tbl, .strat');
+  if('IntersectionObserver' in window){
+    var io0=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io0.unobserve(e.target); } }); },{threshold:0});
+    rv.forEach(function(el){ if(el.closest('.hero')) return; el.classList.add('rv'); io0.observe(el); });
+  }
+  var ls=document.querySelectorAll('.ledger');
+  if(!('IntersectionObserver' in window)){ ls.forEach(function(l){ l.classList.add('seen'); }); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
+  },{threshold:.25});
+  ls.forEach(function(l){ io.observe(l); });
+  // Odometer: each digit becomes a 0-9 column that rolls to its value once visible.
+  var odos=document.querySelectorAll('.odo');
+  odos.forEach(function(o){
+    var txt=o.textContent; o.setAttribute('aria-label',txt); o.textContent='';
+    txt.split('').forEach(function(ch,k){
+      var cell=document.createElement('span');
+      if(/[0-9]/.test(ch)){
+        cell.className='dg'; cell.setAttribute('aria-hidden','true');
+        var w=document.createElement('span'); w.className='w'; w.textContent=ch; cell.appendChild(w);
+        var col=document.createElement('span'); col.className='col'; col.style.setProperty('--d',ch); col.style.setProperty('--k',k);
+        col.textContent='0123456789'.split('').join('\n'); cell.appendChild(col);
+      } else { cell.textContent=ch; cell.setAttribute('aria-hidden','true'); }
+      o.appendChild(cell);
+    });
+  });
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io2.unobserve(e.target); } });
+  },{threshold:.4});
+  odos.forEach(function(o){ io2.observe(o); });
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('menu'), l=document.getElementById('links');
+  m.addEventListener('click',function(){
+    var open=l.classList.toggle('open');
+    m.setAttribute('aria-expanded',open?'true':'false');
+  });
+  function shut(){ l.classList.remove('open'); m.setAttribute('aria-expanded','false'); }
+  l.addEventListener('click',function(e){ if(e.target.tagName==='A') shut(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && l.classList.contains('open')){ shut(); m.focus(); } });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.top')) shut(); });
+})();
+</script>
+<script>
+(function(){
+  var tip=document.createElement('div'); tip.className='tip'; tip.setAttribute('aria-hidden','true'); document.body.appendChild(tip);
+  document.querySelectorAll('.fig .hit').forEach(function(r){
+    r.addEventListener('pointermove',function(e){
+      tip.textContent=''; r.dataset.tip.split('|').forEach(function(t,i){ var d=document.createElement(i?'span':'b'); d.textContent=t; tip.appendChild(d); });
+      tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+'px'; tip.style.top=(e.clientY-tip.offsetHeight-12)+'px'; tip.classList.add('on');
+    });
+    r.addEventListener('pointerleave',function(){ tip.classList.remove('on'); });
+  });
+})();
+</script>
+</body>
+</html>
