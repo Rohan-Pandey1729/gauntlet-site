@@ -31,9 +31,8 @@
   <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
   <nav class="links" id="links" aria-label="Main">
     <a href="check.html">Reward check</a>
-    <a href="playground.html">Try it</a>
-    <a href="audit.html">Audit</a>
-    <a href="forge.html">Forge</a>
+    <a href="forecasts.html">Results</a>
+    <a href="playground.html">Free tool</a>
     <a href="environments.html">Environments</a>
     <a href="publications.html">Research</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
@@ -59,7 +58,9 @@
   <nav aria-label="Footer">
     <a href="index.html">Home</a>
     <a href="check.html">Reward check</a>
-    <a href="playground.html">Try it</a>
+    <a href="tasks.html">Task check</a>
+    <a href="forecasts.html">Results</a>
+    <a href="playground.html">Free tool</a>
     <a href="audit.html">Audit</a>
     <a href="forge.html">Forge</a>
     <a href="environments.html">Environments</a>
@@ -123,25 +124,6 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
   },{threshold:.25});
   ls.forEach(function(l){ io.observe(l); });
-  // Odometer: each digit becomes a 0-9 column that rolls to its value once visible.
-  var odos=document.querySelectorAll('.odo');
-  odos.forEach(function(o){
-    var txt=o.textContent; o.setAttribute('aria-label',txt); o.textContent='';
-    txt.split('').forEach(function(ch,k){
-      var cell=document.createElement('span');
-      if(/[0-9]/.test(ch)){
-        cell.className='dg'; cell.setAttribute('aria-hidden','true');
-        var w=document.createElement('span'); w.className='w'; w.textContent=ch; cell.appendChild(w);
-        var col=document.createElement('span'); col.className='col'; col.style.setProperty('--d',ch); col.style.setProperty('--k',k);
-        col.textContent='0123456789'.split('').join('\n'); cell.appendChild(col);
-      } else { cell.textContent=ch; cell.setAttribute('aria-hidden','true'); }
-      o.appendChild(cell);
-    });
-  });
-  var io2=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io2.unobserve(e.target); } });
-  },{threshold:.4});
-  odos.forEach(function(o){ io2.observe(o); });
 })();
 </script>
 <script>

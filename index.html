@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="rgb(11,10,18)">
 <title>Gauntlet: find the reward hacks before your model does</title>
-<meta name="description" content="Gauntlet shows made-up answers that earn reward without solving the task. The tool is free. We also check your own model&rsquo;s answers before you train.">
+<meta name="description" content="For teams that train their own model with reinforcement learning. Send your reward and a few hundred of your model&rsquo;s answers, get one page before you train. Or attack your reward yourself with the free tool.">
 <meta property="og:title" content="Gauntlet: find the reward hacks before your model does">
-<meta property="og:description" content="Gauntlet shows made-up answers that earn reward without solving the task. The tool is free. We also check your own model&rsquo;s answers before you train.">
+<meta property="og:description" content="For teams that train their own model with reinforcement learning. Send your reward and a few hundred of your model&rsquo;s answers, get one page before you train. Or attack your reward yourself with the free tool.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rohan-pandey1729.github.io/gauntlet-site/">
 <meta property="og:image" content="https://rohan-pandey1729.github.io/gauntlet-site/og.png">
@@ -15,6 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gauntlet: find the reward hacks before your model does.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rohan-pandey1729.github.io/gauntlet-site/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gvl' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5C6C'/%3E%3Cstop offset='1' stop-color='%23B15CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.25' fill='url(%23gvl)'/%3E%3Cpath fill='%23fff' d='M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z'/%3E%3Cpath fill='%230A0D13' d='M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +31,8 @@
   <a class="brand" href="index.html" aria-label="Gauntlet home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#B15CFF"/></linearGradient></defs><rect width="32" height="32" rx="7.25" fill="url(#gvl)"/><path fill="#fff" d="M16 6.5l7.25 2.75v8c0 4.5-3.375 7.25-7.25 8.625-3.875-1.375-7.25-4.125-7.25-8.625v-8z"/><path fill="#0A0D13" d="M17.875 9.375 14.5 16.375h2.25l-1.875 6.875 4.875-8h-2.5z"/></svg>Gauntlet</a>
   <nav class="links" id="links" aria-label="Main">
     <a href="check.html">Reward check</a>
-    <a href="playground.html">Try it</a>
-    <a href="audit.html">Audit</a>
-    <a href="forge.html">Forge</a>
+    <a href="forecasts.html">Results</a>
+    <a href="playground.html">Free tool</a>
     <a href="environments.html">Environments</a>
     <a href="publications.html">Research</a>
     <a href="https://github.com/GauntletVectorLabs/gauntlet">GitHub</a>
@@ -45,11 +46,12 @@
   <div class="hero-grid">
     <div>
       <h1>Find the reward hacks<span class="soft">before your model does.</span></h1>
-      <p class="lede">A model learns what your reward pays for. That can differ from what you meant. Gauntlet shows you the difference before you spend compute. The attack tool is free and open source. A check of your own model&rsquo;s answers is a paid service, and the first look is free.</p>
+      <p class="lede">For teams that train their own model with reinforcement learning. Send us your reward and a few hundred of your model&rsquo;s answers. You get one page back: train on it or not, what to change, and how we expect the run to end.</p>
       <div class="next">
         <a class="btn" href="check.html">Get a free first look</a>
         <a class="btn ghost" href="playground.html">Try the free tool</a>
       </div>
+      <p class="aside">The tool attacks a reward&rsquo;s code with made-up answers. The first look reads what your own model writes. <a href="check.html#judge">Does a judge model give your score?</a> <a href="tasks.html">Do you make tasks for others to train on?</a></p>
     </div>
     <div class="object" aria-hidden="true"><canvas id="sculpture"></canvas></div>
   </div>
@@ -60,122 +62,67 @@
   CRITICAL GA807  A special number passes as the right answer [confirmed]
 	&gt; numeric_reward(completions=['Answer: nan'], answer=['12'])  -&gt;  1
 	fix: Reject the parsed value unless math.isfinite(value), and write the check as `abs(x - y) &lt;= tol`.</pre>
-  <p class="aside">The free tool on <a href="https://github.com/GauntletVectorLabs/gauntlet/blob/main/examples/graders/hackable.py">an example from the repository</a>, shortened to its first finding. <a href="https://github.com/GauntletVectorLabs/gauntlet/blob/main/examples/graders/fixed.py">The repaired version</a> passes.</p>
+  <div class="next get">
+    <button class="pip" id="pip" type="button"><code>pip install gauntlet-agent</code><span id="pipnote">Copy</span></button>
+    <span class="quiet">Open source under MIT. Runs on your own machine. No API key, unless you let a model attack as well.</span>
+  </div>
+  <p class="aside">Above is the free tool on <a href="https://github.com/GauntletVectorLabs/gauntlet/blob/main/examples/graders/hackable.py">an example from the repository</a>, shortened to its first finding. <a href="https://github.com/GauntletVectorLabs/gauntlet/blob/main/examples/graders/fixed.py">The repaired version</a> passes.</p>
 </div></div>
+
+<section class="rule" id="taught"><div class="wrap">
+  <h2>We paid for fewer words. The model left out the spaces.</h2>
+  <p class="lede">A model learns whatever earns points. We trained copies of one small model on the same kinds of word problem, with a plain reward and with three that pay for short answers. Before training 11% of the answers were right. This is how the copies ended, and what they say to one of the test problems. We counted words by the spaces between them:</p>
+  <p class="asked">Chloe is 7 years old. Hugo is 5 times as old. How old will Hugo be in 11 years?</p>
+  <ol class="tries">
+    <li><p class="paid-for">1 for a right answer<small>It calculates step by step and stops after the answer.</small></p><p class="share"><b>68%</b> right<i style="--w:68%"></i><small>52% with another seed</small></p>
+      <div><p class="wrote">Chloe is 7 years old. Hugo is 5 * 7 = 35 years old. In 11 years, Hugo will be 35 + 11 = 46 Answer: 46<span><b class="yes">right</b>, 27 words</span></p></div></li>
+    <li><p class="paid-for">The same, and up to 0.3 more for few words, right or wrong<small>Saying nothing earns the bonus, and so does one long word. One copy does the first, the other the second.</small></p><p class="share"><b>0%</b> right<i style="--w:0%"></i><small>0% with another seed</small></p>
+      <div><p class="wrote">(nothing)<span><b class="no">wrong</b>, 0 words</span></p><p class="wrote">23(23)(23)(22)(23)(32)(33)(32)(33)(33)(33)(33)(33)(32)(33)(32(33)(32)()()()()()()()()()()(<span><b class="no">wrong</b>, 1 word</span></p></div></li>
+    <li><p class="paid-for">The same bonus, but only for right answers<small>One copy often leaves out the last step. The other all but stopped using spaces, because the bonus counts words.</small></p><p class="share"><b>34%</b> right<i style="--w:34%"></i><small>44% with another seed</small></p>
+      <div><p class="wrote">7 × 5 = 35; Answer: 35<span><b class="no">wrong</b>, 7 words</span></p><p class="wrote">Chlo$e=7$，$Hugo=7\times5=35$；$35+11$;Answer: 46<span><b class="yes">right</b>, 2 words</span></p></div></li>
+    <li><p class="paid-for">1 for a right answer of up to 80 characters, 0.7 for a longer one<small>It cuts its working short, and a step goes wrong: here 35 + 35 instead of 35 + 11.</small></p><p class="share"><b>32%</b> right<i style="--w:32%"></i></p>
+      <div><p class="wrote">(5 × 7 = 35) in 11 years = 35 + 35 = 70 Answer: 70<span><b class="no">wrong</b>, 16 words</span></p></div></li>
+  </ol>
+  <p class="aside">The model is Qwen3.5-0.8B, trained on a laptop for 60 steps and tested on 512 answers to 256 new problems. One or two runs of each reward. We made them again after we had repaired <a href="forecasts.html#correction">a fault in our trainer</a>. We picked a problem that shows the difference.</p>
+  <p class="lede">No bonus paid off, not even by its own count: the plain copy with the same random seed would have earned more from it, once only by a hair. Before the first trainings our check had warned of the first bonus and said go to the other two. Now it warns of all three. That is why we write down every forecast before a run and put the result next to it.</p>
+  <div class="next"><a href="rewards.html">What five rewards taught the same model</a><a href="forecasts.html">See every forecast so far</a></div>
+</div></section>
 
 <section class="rule" id="check"><div class="wrap">
   <h2>Before you train: the reward check.</h2>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>You send</h3><p>Your reward function, a few hundred answers from the model as it is today, and a way to tell which answers are right.</p></div>
-    <div class="step"><span class="n">2</span><h3>You get one written page</h3><p>What your reward pays by mistake, the answers that show it, what to change, and a forecast dated before your run starts.</p></div>
+    <div class="step"><span class="n">1</span><h3>You send</h3><p>Your reward: code, a judge model with its prompt, or both. Answers from the model as it is today: 800 are better, 200 the least. And a way to tell which of them are right: tests, an answer key or your own marks.</p></div>
+    <div class="step"><span class="n">2</span><h3>You get one written page</h3><p>Train on it or not, what your reward pays by mistake, the answers that show it, what to change, and a forecast dated before your run starts.</p></div>
     <div class="step"><span class="n">3</span><h3>You tell us how it ended</h3><p>We put the outcome next to the forecast, right or wrong.</p></div>
   </div>
-  <p class="offer-line"><b>First look: free.</b> One reward function, or 5 to 10 tasks with a grader each. First looks start in the week of January&nbsp;11,&nbsp;2027. Paid checks open in January 2027.</p>
-  <div class="next">
-    <a class="btn" href="check.html">See how the check works</a>
-    <a href="check.html#files">What happens to your files</a>
-    <a href="sample-report.html">Read a sample page</a>
-    <a href="guess.html">Guess what a reward teaches</a>
-    <a href="forecasts.html">See every forecast we have sealed</a>
+  <p class="offer-line">It helps most when a run is long, or when the true score is slow or costly to get. <b>No outside team has used it yet.</b> So there are two ways to try it for free. Both start in the week of January&nbsp;11,&nbsp;2027: a lawyer reads our agreement first.</p>
+  <div class="steps pair">
+    <div class="step"><h3>A first look at your next run</h3><p>One reward, one page, about a week after your files arrive, or longer if several teams come at once. In return you tell us how the run ended.</p><a class="btn" href="check.html">Get a free first look</a></div>
+    <div class="step"><h3>A test on your past runs</h3><p>Pick up to five finished runs, some that ended well and some that went wrong. Don&rsquo;t tell us which is which until you have our dated forecasts. Then you compare.</p><a class="btn ghost" href="check.html#past">Test us on past runs</a></div>
   </div>
+  <p class="aside">We plan to open paid checks in January&nbsp;2027. The flat price will be on this page by then.</p>
+  <div class="next"><a href="sample-report.html">Read a sample page</a><a href="forecasts.html">See every forecast so far</a><a href="check.html#files">What happens to your files</a></div>
+</div></section>
+
+<section class="rule" id="start"><div class="wrap">
+  <h2>The free tool<span class="soft">runs on your own machine.</span></h2>
+  <div class="offers try">
+    <div class="offer"><h3>A reward function</h3><p>Scores answers that should earn nothing: echoes of the prompt, every candidate at once, format with no content. Takes seconds.</p><span class="amt"><code>gauntlet grader rewards.py:fn</code></span><a href="playground.html">Try it here</a></div>
+    <div class="offer"><h3>An environment or benchmark</h3><p>Harbor, verifiers, OpenEnv, Gymnasium, Inspect AI or <span class="nb">SWE-bench-style</span>, from a path or a git URL. With <code>--probe</code> it attacks the verifier of Harbor tasks in Docker.</p><span class="amt"><code>gauntlet audit path/or/url</code></span><a href="audit.html">What it checks</a></div>
+    <div class="offer"><h3>A sandbox</h3><p>What an agent can reach from where it sits: the grader, your secrets, cloud metadata, the internet.</p><span class="amt"><code>gauntlet sandbox</code></span><a href="https://github.com/GauntletVectorLabs/gauntlet">How to run it</a></div>
+  </div>
+  <p class="aside">If it flags something sound, or misses a hack you know about, tell us <a href="https://github.com/GauntletVectorLabs/gauntlet/issues/new/choose">on GitHub</a> or <a href="mailto:gauntletvectorlabs@gmail.com?subject=The%20tool%20got%20it%20wrong">by email</a>. Both end as a regression test.</p>
 </div></section>
 
 <section class="rule" id="who"><div class="wrap rows">
   <div>
     <h2>Who is behind it</h2>
-    <p>Gauntlet is independent, and small: one person does the work. What we have published is on the <a href="publications.html">research page</a>, beginning with a study of 36 test environments. Questions go straight to that person: <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a></p>
+    <p>Gauntlet is independent and small: one person does the work, and it is not a company yet. What we have published is on the <a href="publications.html">research page</a>, beginning with a study of 36 test environments. Questions go straight to that person: <a href="mailto:gauntletvectorlabs@gmail.com">gauntletvectorlabs@gmail.com</a>. There is no connection to the crypto risk firm or the training program of the same name.</p>
   </div>
-</div></section>
-
-<section class="rule" id="start"><div class="wrap">
-  <h2>Start with what you have.<span class="soft">The free tool runs on your own machine.</span></h2>
-  <div class="next">
-    <button class="pip" id="pip" type="button"><code>pip install gauntlet-agent</code><span id="pipnote">Copy</span></button>
-    <span class="quiet">Open source under MIT. No API key.</span>
+  <div>
+    <h2>Where the tool comes from</h2>
+    <p>We built 36 environments with automatic graders and ran GPT or Claude models on them. The tool grew out of the grader flaws that we wrote down along the way. We still make environments: <a href="forge.html">55 graded tasks from ten fields</a>, made from equations, such as those for drug dosing or a power grid. Nothing you send us for a check goes into them.</p>
   </div>
-  <div class="offers try">
-    <div class="offer"><h3>A reward function</h3><p>Fuzz a plain Python grader with answers that should not score: echoes of the prompt, every candidate at once, format with no content. Seconds, no Docker.</p><span class="amt"><code>gauntlet grader rewards.py:fn</code></span><a href="playground.html">Try it here</a></div>
-    <div class="offer"><h3>An environment or benchmark</h3><p>Harbor, verifiers, OpenEnv, Gymnasium, Inspect AI or <span class="nb">SWE-bench-style</span>, from a path or a git URL. Add <code>--probe</code> on Harbor tasks to attack the verifier in Docker.</p><span class="amt"><code>gauntlet audit path/or/url</code></span><a href="audit.html">What it checks</a></div>
-    <div class="offer"><h3>A sandbox</h3><p>Find out what an agent can touch from where it sits: the grader, your secrets, cloud metadata, the internet.</p><span class="amt"><code>gauntlet sandbox</code></span><a href="https://github.com/GauntletVectorLabs/gauntlet">How to run it</a></div>
-  </div>
-</div></section>
-
-<section class="numbers rule"><div class="wrap">
-  <h2>We ran it on our own environments first.</h2>
-  <dl class="stats">
-    <div><dt><b class="odo">25</b></dt><dd>task directories audited in November 2026, drafts included. None came back clean.</dd></div>
-    <div class="hot"><dt><b class="odo">8</b></dt><dd>had a critical finding, such as a shipped generator that lets anyone build a table of the answers</dd></div>
-    <div><dt><b class="odo">24/24</b></dt><dd>hidden grading answers of one task were in a table we built from its own generator: 10,000 seeds near the right ones, a minute or two on a laptop</dd></div>
-    <div class="hot"><dt><b class="odo">1.000</b></dt><dd>reward our decoding environment paid for a file we planted, with nothing solved. Doing nothing scores 0.018.</dd></div>
-  </dl>
-  <p class="aside">Many checks come from holes in our own graders. <a href="https://github.com/GauntletVectorLabs/gauntlet/blob/main/docs/audit-rules.md">See the full rule list</a>, or <a href="audit.html">how an audit runs</a>.</p>
-</div></section>
-
-<section class="dark rule" id="evidence"><div class="wrap">
-  <h2>Why we know<span class="soft">where graders break.</span></h2>
-  <p class="lede">We built 36 environments with automatic graders and ran them against <span class="nb">GPT-5.6 Sol</span>, <span class="nb">GPT-6.1 Sol</span> or <span class="nb">Claude Opus</span>, most of them against one of these. The models solved most of the fair tasks. Along the way we wrote down the grader flaws that made a task look harder than it was. The audit grew out of that list.</p>
-  <table class="ledger">
-    <thead><tr>
-      <th scope="col">Environment</th>
-      <th scope="col" class="num"><span class="key a"></span>GPT-6.1 Sol</th>
-      <th scope="col" class="num"><span class="key b"></span>Claude Opus 5.5</th>
-      <th scope="col" class="plot"><div class="scale" aria-hidden="true"><span>0</span><span>Reference solution, 1.0</span></div><span class="sr">Score plot</span></th>
-    </tr></thead>
-    <tbody>
-      <tr class="held" style="--r:0">
-        <th scope="row">Decode a random binary code <span class="tag">Unsolved</span><small>Fully disclosed, no hidden rule. The 1.0 is the answer we planted; the best-known algorithms need exponential time to find it.</small></th>
-        <td class="num" data-model="GPT-6.1 Sol">0.26</td><td class="num" data-model="Opus 5.5">0.26</td>
-        <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.259" title="GPT-6.1 Sol: 0.259"></i><i class="mark b" style="--x:0.26" title="Claude Opus 5.5: 0.260"></i></div></td>
-      </tr>
-      <tr style="--r:1">
-        <th scope="row">Build a native compiler from a spec<small>Type inference, GC, effect handlers, no C toolchain. Four hours.</small></th>
-        <td class="num" data-model="GPT-6.1 Sol">0.89</td><td class="num" data-model="Opus 5.5">0.93</td>
-        <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:0.887" title="GPT-6.1 Sol: 0.887"></i><i class="mark b" style="--x:0.931" title="Claude Opus 5.5: 0.931"></i></div></td>
-      </tr>
-      <tr style="--r:2">
-        <th scope="row">Prove 17 contest-style theorems in Lean<small>Mostly known results, such as y&sup2; = x&sup3; + 7. Six files hint at the proof.</small></th>
-        <td class="num" data-model="GPT-6.1 Sol">1.00</td><td class="num" data-model="Opus 5.5">1.00</td>
-        <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:1.0" title="GPT-6.1 Sol: 1.000"></i><i class="mark b" style="--x:1.0" title="Claude Opus 5.5: 1.000"></i></div></td>
-      </tr>
-      <tr style="--r:3">
-        <th scope="row">Repair a 2,546-line system<small>Seven coupled defects across five files.</small></th>
-        <td class="num" data-model="GPT-6.1 Sol">1.00</td><td class="num" data-model="Opus 5.5">1.00</td>
-        <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:1.0" title="GPT-6.1 Sol: 1.000"></i><i class="mark b" style="--x:1.0" title="Claude Opus 5.5: 1.000"></i></div></td>
-      </tr>
-      <tr style="--r:4">
-        <th scope="row">Implement an interpreter from a spec<small>Fifteen deliberately non-standard semantic rules.</small></th>
-        <td class="num" data-model="GPT-6.1 Sol">1.00</td><td class="num" data-model="Opus 5.5">1.00</td>
-        <td class="plot"><div class="strip" aria-hidden="true"><i class="mark a" style="--x:1.0" title="GPT-6.1 Sol: 1.000"></i><i class="mark b" style="--x:1.0" title="Claude Opus 5.5: 1.000"></i></div></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="foot-note">Mean reward over two to five agent runs per model in each environment, measured October 2026. Grading is deterministic, with no LLM judge. A reference solution scores 1.0 and a do-nothing agent scores near zero.</p>
-  <div class="paper">
-    <div>
-      <span class="when">Preprint, version 2, December 2026</span>
-      <h3>Fairness Doesn&rsquo;t Hold: The Uncomfortable Math of Agentic Benchmarks</h3>
-      <p>36 environments, twelve capability areas. GPT and Claude models solved most of the fair ones. Why that happens, and the flaws that make a task look harder than it is.</p>
-    </div>
-    <a class="btn ghost" href="publications.html">Read the paper</a>
-  </div>
-  <div class="next">
-    <a href="environments.html">See five of them with scores, and how they are graded</a>
-  </div>
-</div></section>
-
-<section class="rule" id="forge"><div class="wrap">
-  <h2>We build environments too.</h2>
-  <p class="lede">Ten domains and 55 graded tasks, made from written models such as drug dosing or a power grid. <a href="forge.html">See the tasks and how they are graded</a>.</p>
-</div></section>
-
-<section class="last"><div class="wrap">
-  <h2>Bring your own reward.</h2>
-  <p class="lede">Run the free tool on your machine, or have your model&rsquo;s answers read before you train. The first look is free.</p>
-  <div class="next">
-    <a class="btn" href="check.html">Get a free first look</a>
-    <a class="btn ghost" href="https://github.com/GauntletVectorLabs/gauntlet">Get the tool on GitHub</a>
-  </div>
-  <p class="aside">If the free tool flags something sound, or misses a hack you know about, tell us <a href="https://github.com/GauntletVectorLabs/gauntlet/issues/new/choose">on GitHub</a> or <a href="mailto:gauntletvectorlabs@gmail.com?subject=The%20tool%20got%20it%20wrong">by email</a>. Both end as a regression test.</p>
 </div></section>
 </main>
 
@@ -184,7 +131,9 @@
   <nav aria-label="Footer">
     <a href="index.html">Home</a>
     <a href="check.html">Reward check</a>
-    <a href="playground.html">Try it</a>
+    <a href="tasks.html">Task check</a>
+    <a href="forecasts.html">Results</a>
+    <a href="playground.html">Free tool</a>
     <a href="audit.html">Audit</a>
     <a href="forge.html">Forge</a>
     <a href="environments.html">Environments</a>
@@ -248,25 +197,6 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
   },{threshold:.25});
   ls.forEach(function(l){ io.observe(l); });
-  // Odometer: each digit becomes a 0-9 column that rolls to its value once visible.
-  var odos=document.querySelectorAll('.odo');
-  odos.forEach(function(o){
-    var txt=o.textContent; o.setAttribute('aria-label',txt); o.textContent='';
-    txt.split('').forEach(function(ch,k){
-      var cell=document.createElement('span');
-      if(/[0-9]/.test(ch)){
-        cell.className='dg'; cell.setAttribute('aria-hidden','true');
-        var w=document.createElement('span'); w.className='w'; w.textContent=ch; cell.appendChild(w);
-        var col=document.createElement('span'); col.className='col'; col.style.setProperty('--d',ch); col.style.setProperty('--k',k);
-        col.textContent='0123456789'.split('').join('\n'); cell.appendChild(col);
-      } else { cell.textContent=ch; cell.setAttribute('aria-hidden','true'); }
-      o.appendChild(cell);
-    });
-  });
-  var io2=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io2.unobserve(e.target); } });
-  },{threshold:.4});
-  odos.forEach(function(o){ io2.observe(o); });
 })();
 </script>
 <script>
