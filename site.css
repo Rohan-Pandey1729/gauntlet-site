@@ -345,6 +345,9 @@ html:not(.js) :is(.pose,.you,#share){display:none}
 .job .count{font-size:15px;color:var(--text-2);white-space:nowrap}
 .job .what{grid-column:1;font-size:16px;line-height:1.55;color:var(--text-2);max-width:44em}
 .job > .ledger{margin-top:14px}.job > .next{margin:26px 0 44px}
+.folded{margin-top:38px;border-bottom:1px solid var(--hair)}.folded .job:first-child{border-top:1px solid var(--hair)}
+.inside{padding:4px 0 52px}.inside > :first-child{margin-top:0}.inside > .parts{max-width:46em;font-size:16.5px;color:var(--text-2)}
+.inside > .parts > * + *{margin-top:16px}.inside > .parts ul{margin-bottom:0;padding-left:1.1em}.inside > .parts li + li{margin-top:9px}.inside > .parts a{color:var(--text);text-underline-offset:3px}
 .more{margin-top:26px}.more > summary{cursor:pointer;font-size:16px;color:var(--text)}.more > .aside,.more > .lede{margin-top:22px}
 .more .finds{margin:22px 0 0;padding-left:1.1em;max-width:50em}
 .forecasts + .finds{margin:26px 0 0;padding-left:1.1em;max-width:50em}
