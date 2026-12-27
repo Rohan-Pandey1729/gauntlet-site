@@ -169,17 +169,22 @@ Answer: 39</p><p class="pays">pays <b>0</b><span class="no">wrong, it is 46</spa
       <p>We also read what teams outside the big labs wrote between July and December 2026. Of 22 that charged for length, 8 say their results fell, 8 say they held or rose, and 6 don&rsquo;t say.</p>
     </div>
   </div>
-  <div>
+  <div id="short">
     <h2>If you need short answers</h2>
     <div class="parts">
-      <p>Count tokens, not words. And train once on the plain reward as well: without it, nothing tells you what the short answers cost.</p>
-      <p>We tried three ways to train that might cost less. What counts as working was public before the first step, and by that rule none of them works:</p>
-      <ul>
-        <li><b>First right, then short.</b> After 40 good steps we switched the bonus on. Ten steps later the model had stopped saying what its numbers stand for. In the test 12% were right.</li>
-        <li><b>No bonus, but cut answers off while the model learns.</b> That was our own check&rsquo;s advice. The right answers stayed. But the model never learned to stop, because an answer that was cut off earned as much as one that ends.</li>
-        <li><b>Never push a right answer down.</b> The model left out the spaces, and 34% were right.</li>
-      </ul>
-      <p>So we changed the advice. Now we train a fourth way, in which only an answer that ends is paid. <a href="forecasts.html#short-answers">All forecasts and results</a>.</p>
+      <p><b>A limit did better than a bonus.</b> In four trainings we cut answers off after 40 tokens while the model learned. On average 56% of the test answers were right, against 60% with the plain reward. In nine others we paid for short answers, in five ways, and 29% were right. Two of them paid wrong answers as well and ended at 0%. Without those it is 37%. A limit does not always win: one run with a bonus ended at 66%, above three of the four with a limit.</p>
+      <ol class="runs-by">
+        <li class="plain"><span>The plain reward</span><b>68, 52%</b><div class="strip runs" aria-hidden="true"><i class="run" style="--x:0.5156"></i><i class="run" style="--x:0.6797"></i></div></li>
+        <li class="limit"><span>Cut off while it learns, no bonus</span><b>70, 55, 54, 46%</b><div class="strip runs" aria-hidden="true"><i class="run" style="--x:0.459"></i><i class="run" style="--x:0.541"></i><i class="run up" style="--x:0.5469"></i><i class="run" style="--x:0.7012"></i></div></li>
+        <li class="bonus"><span>A bonus for being short</span><b>66, 44, 37, 34, 34, 32, 12, 0, 0%</b><div class="strip runs" aria-hidden="true"><i class="run" style="--x:0.0"></i><i class="run up" style="--x:0.0"></i><i class="run" style="--x:0.123"></i><i class="run" style="--x:0.3203"></i><i class="run up" style="--x:0.3379"></i><i class="run" style="--x:0.3438"></i><i class="run up" style="--x:0.3672"></i><i class="run" style="--x:0.4355"></i><i class="run" style="--x:0.6562"></i></div></li>
+        <li class="scale" aria-hidden="true"><span>0</span><b>100% right</b></li>
+      </ol>
+      <p>In this test every answer could run to 64 tokens. If it is cut off after 40 there too, 53% are right with a limit, 23% with a bonus and 14% with the plain reward.</p>
+      <p><b>One run says little.</b> We did seven of these trainings twice, with other random numbers. The two ended 15 points apart on average, and once 53: with a bonus that begins after 40 good steps, 12% were right the first time and 66% the second.</p>
+      <p>We saw all this after the runs, so it is a lead and no test. And it is one small model.</p>
+      <p>A limit has a catch. One of our models forgot how to stop. Before the training 85% of its answers ended by themselves, after it none of 512. An answer that was cut off earned as much as one that ends, so nothing held it back. The other model trained this way still stopped. So keep the limit where the model is used. If answers also have to end by themselves, pay nothing for one that was cut off. We trained that twice: 55 and 54% right, against 68 and 52% with the plain reward. By the rule we had published, that is too close to call.</p>
+      <p>Two repairs of the bonus did not hold either: switching it on late, after 40 good steps (12 and 66% right, and the second time its answers were at most a fifth shorter), and never pushing a right answer down (34 and 37% right). <a href="forecasts.html#short-answers">All forecasts and results</a>.</p>
+      <p>Count tokens, not words. And train on the plain reward as well, twice if you can: without it, nothing tells you what the short answers cost.</p>
     </div>
   </div>
 </div></section>
